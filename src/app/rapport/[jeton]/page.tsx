@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { SymboleLoyo } from "@/components/logo";
@@ -67,54 +68,58 @@ async function Rapport({
     <article>
       <header className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-sm text-texte-doux">{agence ? `Rapport de ${agence}` : "Rapport des loyers"}</p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight">{proprietaire}</h1>
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent">
+            {agence ? `Rapport · ${agence}` : "Rapport des loyers"}
+          </p>
+          <h1 className="mt-1.5 text-3xl font-bold">{proprietaire}</h1>
           <p className="mt-1 text-texte-doux first-letter:uppercase">{formaterMois(mois)}</p>
         </div>
-        <SymboleLoyo className="size-8 shrink-0" />
+        <SymboleLoyo className="size-10 shrink-0" />
       </header>
 
       <nav aria-label="Changer de mois" className="mt-5 flex gap-2 pas-a-l-impression">
         <Link href={`?mois=${cleMois(decalerMois(mois, -1))}`} className={cls.secondaire}>
-          ← Mois précédent
+          <ChevronLeft aria-hidden="true" className="size-4" />
+          Mois précédent
         </Link>
         {mois < courant ? (
           <Link href={`?mois=${cleMois(decalerMois(mois, 1))}`} className={cls.secondaire}>
-            Mois suivant →
+            Mois suivant
+            <ChevronRight aria-hidden="true" className="size-4" />
           </Link>
         ) : null}
       </nav>
 
-      <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-bordure bg-bordure">
-        <div className="bg-surface px-4 py-4">
-          <dt className="text-xs font-medium text-texte-doux">Total dû</dt>
-          <dd className="chiffres mt-1 text-xl font-semibold">{formaterMontant(du)}</dd>
-        </div>
-        <div className="bg-surface px-4 py-4">
-          <dt className="text-xs font-medium text-texte-doux">Total encaissé</dt>
-          <dd className="chiffres mt-1 text-xl font-semibold">{formaterMontant(encaisse)}</dd>
-        </div>
+      <dl className="mt-6 rounded-3xl bg-profond p-5 text-sur-profond sm:p-6">
+        <dt className="text-sm text-profond-doux">Total encaissé</dt>
+        <dd className="chiffres mt-1 font-titre text-4xl font-bold">{formaterMontant(encaisse)}</dd>
+        <dt className="sr-only">Total dû</dt>
+        <dd className="chiffres mt-1 text-sm text-profond-doux">sur {formaterMontant(du)} attendus</dd>
+        <dd aria-hidden="true" className="mt-4 h-2 overflow-hidden rounded-full bg-sur-profond/15">
+          <span
+            className="block h-full rounded-full bg-cta"
+            style={{ width: `${du > 0 ? Math.min(100, Math.round((encaisse / du) * 100)) : 0}%` }}
+          />
+        </dd>
       </dl>
 
       {lignes.length === 0 ? (
         <p className={`${cls.carte} mt-4 px-5 py-6 text-sm text-texte-doux`}>Aucun bien pour l&apos;instant.</p>
       ) : (
-        <ul className={`${cls.carte} mt-4 divide-y divide-bordure`}>
+        <ul className="mt-4 space-y-2.5">
           {lignes.map((l, i) => (
-            <li key={`${l.bien_nom}-${i}`} className="flex items-center justify-between gap-3 px-4 py-3.5">
+            <li key={`${l.bien_nom}-${i}`} className={`${cls.carte} flex items-center justify-between gap-3 px-4 py-3.5`}>
               <div className="min-w-0">
-                <p className="font-medium">{l.bien_nom}</p>
+                <p className="font-semibold">{l.bien_nom}</p>
                 <p className="text-sm text-texte-doux">{l.quartier}</p>
-              </div>
-              <div className="flex shrink-0 flex-col items-end gap-1">
-                <BadgeStatut statut={l.statut} />
                 {l.montant_du ? (
-                  <span className="chiffres text-sm">
+                  <p className="chiffres mt-1 text-sm">
                     {formaterMontant(l.total_paye)}
-                    <span className="text-texte-doux"> / {formaterMontant(l.montant_du)}</span>
-                  </span>
+                    <span className="text-texte-doux"> sur {formaterMontant(l.montant_du)}</span>
+                  </p>
                 ) : null}
               </div>
+              <BadgeStatut statut={l.statut} />
             </li>
           ))}
         </ul>

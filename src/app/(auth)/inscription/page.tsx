@@ -9,9 +9,9 @@ export const metadata: Metadata = { title: "Créer ton agence" };
 
 export default function PageInscription() {
   return (
-    <div className={`${cls.carte} p-6`}>
-      <h1 className="text-xl font-semibold tracking-tight">Crée ton agence</h1>
-      <p className="mt-1 text-sm text-texte-doux">
+    <div>
+      <h1 className="text-3xl font-bold">Crée ton agence</h1>
+      <p className="mt-2 text-texte-doux">
         Gratuit jusqu&apos;à {plans.gratuit.limiteBiens} biens. Sans carte bancaire.
       </p>
       <Formulaire action={sInscrire} className="mt-5 space-y-4">

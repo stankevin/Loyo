@@ -1,5 +1,6 @@
 "use client";
 
+import { MessageCircle, Wallet, X } from "lucide-react";
 import { useCallback, useId, useState } from "react";
 import { BoutonEnvoi, Formulaire } from "@/components/formulaire";
 import { Champ, cls } from "@/components/ui";
@@ -32,15 +33,22 @@ export function ActionsLigne({
           aria-controls={idPanneau}
           onClick={() => setOuvert((v) => !v)}
         >
+          {ouvert ? <X aria-hidden="true" className="size-4" /> : <Wallet aria-hidden="true" className="size-4" />}
           {ouvert ? "Fermer" : "Encaisser"}
         </button>
-        <a href={lienRelance} target="_blank" rel="noopener noreferrer" className={`${cls.secondaire} flex-1 sm:flex-none`}>
+        <a
+          href={lienRelance}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-accent-doux px-4 text-sm font-semibold text-accent transition-colors hover:bg-accent hover:text-sur-accent sm:flex-none"
+        >
+          <MessageCircle aria-hidden="true" className="size-4" />
           Relancer
           <span className="sr-only"> sur WhatsApp (nouvelle fenêtre)</span>
         </a>
       </div>
       {ouvert ? (
-        <div id={idPanneau} className="mt-3 rounded-lg border border-bordure bg-surface-2 p-3">
+        <div id={idPanneau} className="mt-3 rounded-2xl border border-bordure bg-surface-2 p-4">
           <Formulaire action={encaisser} surSucces={fermer} className="grid gap-3 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end">
             <input type="hidden" name="echeance_id" value={echeanceId} />
             <Champ libelle="Montant (FCFA)">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CheckCircle2, ChevronLeft, ChevronRight, CircleAlert, House, TrendingUp, Wallet } from "lucide-react";
 import { Suspense, type ReactNode } from "react";
 import { BadgeStatut, EnTete, Squelette, cls } from "@/components/ui";
 import { exigerUtilisateur } from "@/lib/auth";
@@ -50,16 +51,16 @@ async function CeMois({ searchParams }: { searchParams: PageProps<"/tableau-de-b
   const titreMois = formaterMois(mois);
   const navMois = (
     <nav aria-label="Changer de mois" className="flex items-center gap-1">
-      <Link href={`?mois=${cleMois(decalerMois(mois, -1))}`} className={`${cls.secondaire} px-3`} aria-label="Mois précédent">
-        ←
+      <Link href={`?mois=${cleMois(decalerMois(mois, -1))}`} className={`${cls.secondaire} w-11 px-0`} aria-label="Mois précédent">
+        <ChevronLeft aria-hidden="true" className="size-5" />
       </Link>
       {mois !== courant ? (
         <Link href="/tableau-de-bord" className={`${cls.secondaire} px-3`}>
           Ce mois-ci
         </Link>
       ) : null}
-      <Link href={`?mois=${cleMois(decalerMois(mois, 1))}`} className={`${cls.secondaire} px-3`} aria-label="Mois suivant">
-        →
+      <Link href={`?mois=${cleMois(decalerMois(mois, 1))}`} className={`${cls.secondaire} w-11 px-0`} aria-label="Mois suivant">
+        <ChevronRight aria-hidden="true" className="size-5" />
       </Link>
     </nav>
   );
@@ -70,7 +71,10 @@ async function CeMois({ searchParams }: { searchParams: PageProps<"/tableau-de-b
       <>
         <EnTete titre="Ce mois-ci" sousTitre={`${profil.nomAgence} · ${titreMois}`} />
         <section className={`${cls.carte} px-5 py-10 sm:px-10`}>
-          <h2 className="text-lg font-semibold">Commence par ton premier bien</h2>
+          <span className="grid size-12 place-items-center rounded-2xl bg-accent-doux text-accent">
+            <House aria-hidden="true" className="size-6" />
+          </span>
+          <h2 className="mt-5 text-xl font-semibold">Commence par ton premier bien</h2>
           <p className="mt-2 max-w-md text-sm text-texte-doux">
             Ajoute un bien, son propriétaire et son locataire : Loyo crée chaque mois les loyers à encaisser et te
             montre qui est en retard.
@@ -80,7 +84,7 @@ async function CeMois({ searchParams }: { searchParams: PageProps<"/tableau-de-b
             avec 8 biens et 3 mois de loyers. Tu pourras tout supprimer ensuite.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
-            <Link href="/tableau-de-bord/biens/nouveau" className={cls.principal}>
+            <Link href="/tableau-de-bord/biens/nouveau" className={`${cls.cta} min-h-11 text-sm`}>
               Ajouter mon premier bien
             </Link>
             <BoutonExemple />
@@ -106,17 +110,45 @@ async function CeMois({ searchParams }: { searchParams: PageProps<"/tableau-de-b
       <EnTete titre="Ce mois-ci" sousTitre={<span className="inline-block first-letter:uppercase">{titreMois}</span>} actions={navMois} />
 
       {/* Les 4 chiffres */}
-      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-bordure bg-bordure lg:grid-cols-4">
-        <Chiffre libelle="Attendu" valeur={formaterMontant(attendu)} detail={`${lignes.length} loyer${lignes.length > 1 ? "s" : ""}`} />
-        <Chiffre libelle="Encaissé" valeur={formaterMontant(encaisse)} detail={`Reste ${formaterMontant(attendu - encaisse)}`} />
+      <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Chiffre
+          icone={<Wallet className="size-4" />}
+          teinte="bg-surface-2 text-texte-doux"
+          libelle="Attendu"
+          valeur={formaterMontant(attendu)}
+          detail={`${lignes.length} loyer${lignes.length > 1 ? "s" : ""}`}
+        />
+        <Chiffre
+          icone={<CheckCircle2 className="size-4" />}
+          teinte="bg-succes-doux text-succes"
+          libelle="Encaissé"
+          valeur={formaterMontant(encaisse)}
+          detail={`Reste ${formaterMontant(attendu - encaisse)}`}
+        />
+        <Chiffre
+          icone={<CircleAlert className="size-4" />}
+          teinte="bg-danger-doux text-danger"
           libelle="En retard"
           valeur={formaterMontant(montantRetard)}
           detail={`${retards.length} locataire${retards.length > 1 ? "s" : ""}`}
           ton={retards.length > 0 ? "danger" : undefined}
         />
-        <Chiffre libelle="Taux d'encaissement" valeur={`${taux} %`} detail={<Jauge taux={taux} />} />
+        <Chiffre
+          icone={<TrendingUp className="size-4" />}
+          teinte="bg-alerte-doux text-alerte"
+          libelle="Taux d'encaissement"
+          valeur={`${taux} %`}
+          detail="du montant attendu"
+        />
       </dl>
+
+      <div className={`${cls.carte} mt-3 px-4 py-3.5`}>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-texte-doux">Objectif du mois</span>
+          <span className="chiffres font-semibold text-accent">{taux} %</span>
+        </div>
+        <Jauge taux={taux} />
+      </div>
 
       {/* Filtres */}
       <nav aria-label="Filtrer par statut" className="-mx-4 mt-6 overflow-x-auto px-4">
@@ -129,8 +161,8 @@ async function CeMois({ searchParams }: { searchParams: PageProps<"/tableau-de-b
                   href={`?${paramMois}filtre=${f.cle}`}
                   aria-current={actif ? "true" : undefined}
                   scroll={false}
-                  className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-sm ${
-                    actif ? "border-accent bg-accent-doux font-medium text-accent" : "border-bordure bg-surface text-texte-doux hover:text-texte"
+                  className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors ${
+                    actif ? "bg-accent text-sur-accent" : "bg-surface-2 text-texte-doux hover:text-texte"
                   }`}
                 >
                   {f.libelle}
@@ -165,10 +197,17 @@ async function CeMois({ searchParams }: { searchParams: PageProps<"/tableau-de-b
             );
             return (
               <li key={l.id} className="px-4 py-4 sm:px-5">
-                <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                <div className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className={`grid size-10 shrink-0 place-items-center rounded-full text-xs font-bold ${TEINTES[l.statut ?? "a_venir"] ?? TEINTES.a_venir}`}
+                  >
+                    {initiales(l.locataire_nom)}
+                  </span>
+                  <div className="flex min-w-0 flex-1 flex-wrap items-start justify-between gap-x-4 gap-y-2">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-medium">{l.locataire_nom}</p>
+                      <p className="font-semibold">{l.locataire_nom}</p>
                       <BadgeStatut statut={l.statut} />
                     </div>
                     <p className="mt-0.5 truncate text-sm text-texte-doux">
@@ -184,9 +223,10 @@ async function CeMois({ searchParams }: { searchParams: PageProps<"/tableau-de-b
                       {nonPaye ? `reste sur ${formaterNombre(l.montant_du)}` : "soldé"}
                     </p>
                   </div>
+                  </div>
                 </div>
                 {nonPaye ? (
-                  <div className="mt-3">
+                  <div className="mt-3 sm:pl-[3.25rem]">
                     <ActionsLigne
                       echeanceId={l.id as string}
                       reste={l.reste_du ?? 0}
@@ -204,31 +244,50 @@ async function CeMois({ searchParams }: { searchParams: PageProps<"/tableau-de-b
   );
 }
 
+const TEINTES: Record<string, string> = {
+  en_retard: "bg-danger-doux text-danger",
+  partielle: "bg-alerte-doux text-alerte",
+  payee: "bg-succes-doux text-succes",
+  a_venir: "bg-surface-2 text-texte-doux",
+};
+
+function initiales(nom: string | null | undefined) {
+  const mots = (nom ?? "").trim().split(/\s+/).filter(Boolean);
+  return ((mots[0]?.[0] ?? "") + (mots[1]?.[0] ?? "")).toUpperCase() || "?";
+}
+
 function Chiffre({
+  icone,
+  teinte,
   libelle,
   valeur,
   detail,
   ton,
 }: {
+  icone: ReactNode;
+  teinte: string;
   libelle: string;
   valeur: string;
   detail: ReactNode;
   ton?: "danger";
 }) {
   return (
-    <div className="bg-surface px-4 py-4">
-      <dt className="text-xs font-medium text-texte-doux">{libelle}</dt>
-      <dd className={`chiffres mt-1 text-lg font-semibold tracking-tight sm:text-xl ${ton === "danger" ? "text-danger" : ""}`}>
+    <div className={`${cls.carte} flex flex-col p-4`}>
+      <span aria-hidden="true" className={`grid size-8 place-items-center rounded-lg ${teinte}`}>
+        {icone}
+      </span>
+      <dt className="order-3 mt-0.5 text-xs font-medium text-texte-doux">{libelle}</dt>
+      <dd className={`chiffres order-2 mt-3 font-titre text-lg font-bold sm:text-xl ${ton === "danger" ? "text-danger" : ""}`}>
         {valeur}
       </dd>
-      <dd className="chiffres mt-0.5 text-xs text-texte-doux">{detail}</dd>
+      <dd className="chiffres order-4 mt-1 text-xs text-texte-doux">{detail}</dd>
     </div>
   );
 }
 
 function Jauge({ taux }: { taux: number }) {
   return (
-    <span className="mt-1.5 block h-1.5 w-full overflow-hidden rounded-full bg-surface-2" aria-hidden="true">
+    <span className="mt-2.5 block h-2 w-full overflow-hidden rounded-full bg-surface-2" aria-hidden="true">
       <span className="block h-full rounded-full bg-accent" style={{ width: `${Math.min(100, taux)}%` }} />
     </span>
   );

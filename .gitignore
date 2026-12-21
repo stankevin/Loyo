@@ -49,3 +49,6 @@ Master-Prompt-Loyo.txt
 
 # réglages locaux de Claude
 .claude/
+
+# maquettes Banani (fichiers de travail)
+LoyoLanding*.jpeg

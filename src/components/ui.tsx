@@ -4,17 +4,21 @@ import type { Statut } from "@/lib/types";
 // Classes partagées. Zones tactiles : min-h-11 = 44 px.
 export const cls = {
   principal:
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-accent px-4 text-sm font-medium text-sur-accent transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60",
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-4 text-sm font-semibold text-sur-accent transition-[opacity,transform] hover:opacity-92 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60",
+  /** L'action la plus importante d'un écran : ambre, une seule à la fois. */
+  cta: "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cta px-5 text-base font-semibold text-sur-cta transition-[filter,transform] hover:brightness-105 active:scale-[0.98]",
   secondaire:
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-bordure-forte bg-surface px-4 text-sm font-medium text-texte transition-colors hover:bg-surface-2 disabled:opacity-60",
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-bordure bg-surface px-4 text-sm font-semibold text-texte transition-colors hover:border-bordure-forte hover:bg-surface-2 disabled:opacity-60",
   danger:
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-danger/40 bg-surface px-4 text-sm font-medium text-danger transition-colors hover:bg-danger-doux disabled:opacity-60",
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-danger/40 bg-surface px-4 text-sm font-medium text-danger transition-colors hover:bg-danger-doux disabled:opacity-60",
   lien: "font-medium text-accent underline-offset-4 hover:underline",
   champ:
-    "min-h-11 w-full rounded-lg border border-bordure-forte bg-surface px-3 text-base text-texte placeholder:text-texte-doux/70",
+    "min-h-12 w-full rounded-xl border border-bordure-forte bg-surface px-3.5 text-base text-texte placeholder:text-texte-doux/70 transition-colors focus:border-accent",
   libelle: "mb-1 block text-sm font-medium text-texte",
   aide: "mt-1 text-xs text-texte-doux",
-  carte: "rounded-xl border border-bordure bg-surface",
+  carte: "rounded-2xl border border-bordure bg-surface",
+  /** Petit sur-titre de section, en capitales espacées. */
+  surtitre: "text-xs font-semibold uppercase tracking-[0.14em] text-accent",
 };
 
 const STATUTS: Record<Statut | "vacant", { libelle: string; classe: string }> = {
@@ -68,7 +72,7 @@ export function EnTete({
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
-        <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">{titre}</h1>
+        <h1 className="text-2xl font-semibold sm:text-[1.75rem]">{titre}</h1>
         {sousTitre ? <p className="mt-1 text-sm text-texte-doux">{sousTitre}</p> : null}
       </div>
       {actions ? <div className="flex flex-wrap gap-2">{actions}</div> : null}
@@ -79,9 +83,9 @@ export function EnTete({
 export function Squelette({ lignes = 4 }: { lignes?: number }) {
   return (
     <div aria-busy="true" aria-label="Chargement" className="space-y-3">
-      <div className="h-7 w-48 rounded bg-surface-2" />
+      <div className="h-7 w-48 animate-pulse rounded-lg bg-surface-2" />
       {Array.from({ length: lignes }, (_, i) => (
-        <div key={i} className="h-14 rounded-xl bg-surface-2" />
+        <div key={i} className="h-16 animate-pulse rounded-2xl bg-surface-2" />
       ))}
     </div>
   );
@@ -89,8 +93,8 @@ export function Squelette({ lignes = 4 }: { lignes?: number }) {
 
 export function Vide({ titre, texte, actions }: { titre: string; texte: string; actions?: ReactNode }) {
   return (
-    <div className={`${cls.carte} px-5 py-10 text-center`}>
-      <p className="font-medium">{titre}</p>
+    <div className={`${cls.carte} px-5 py-12 text-center`}>
+      <p className="font-titre text-lg font-semibold">{titre}</p>
       <p className="mx-auto mt-1 max-w-sm text-sm text-texte-doux">{texte}</p>
       {actions ? <div className="mt-5 flex flex-wrap justify-center gap-2">{actions}</div> : null}
     </div>

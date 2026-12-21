@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 
 export function PageLegale({ titre, children }: { titre: string; children: ReactNode }) {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
-      <h1 className="text-3xl font-semibold tracking-tight">{titre}</h1>
+    <main className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
+      <h1 className="text-4xl font-bold">{titre}</h1>
       <p className="mt-2 text-sm text-texte-doux">
         Document provisoire. Les éléments marqués [À COMPLÉTER] doivent être renseignés avant l&apos;ouverture commerciale.
       </p>

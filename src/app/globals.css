@@ -1,49 +1,58 @@
 @import "tailwindcss";
 
 /*
- * Loyo · jetons de couleur
- * Un seul accent (bleu pétrole) et des neutres chauds.
- * Contraste mesuré (WCAG) pour chaque paire texte / fond, clair et sombre :
- * toutes ≥ 4,5:1 (AA). Plus faible : danger sur danger-doux, 5,79:1 (clair).
+ * Loyo · jetons de couleur (design Banani)
+ * Fond crème, vert profond, ambre pour l'action principale.
+ * Contraste mesuré (WCAG) pour chaque paire texte / fond, clair et sombre : toutes ≥ 4,5:1 (AA).
  */
 :root {
-  --fond: #faf8f4;
+  --fond: #f8f6f1;
   --surface: #ffffff;
-  --surface-2: #f2efe9;
-  --bordure: #e2ddd4;
-  --bordure-forte: #c9c2b6;
-  --texte: #1c1a17;
-  --texte-doux: #5c574e;
-  --accent: #0e5a6b;
+  --surface-2: #f1ede4;
+  --bordure: #e7e2d8;
+  --bordure-forte: #cfc7b8;
+  --texte: #12261f;
+  --texte-doux: #5b6560;
+  --accent: #0b5d45;
   --sur-accent: #ffffff;
-  --accent-doux: #e1eef0;
-  --succes: #1d6638;
-  --succes-doux: #e3f1e7;
-  --alerte: #7f5300;
-  --alerte-doux: #faefd6;
-  --danger: #a3301d;
-  --danger-doux: #fae5e0;
+  --accent-doux: #e3f0ea;
+  --profond: #073d30;
+  --sur-profond: #f1f5f2;
+  --profond-doux: #b9cec5;
+  --cta: #f0a93b;
+  --sur-cta: #1f1707;
+  --succes: #17683f;
+  --succes-doux: #e2f2e8;
+  --alerte: #85560a;
+  --alerte-doux: #fcf1d9;
+  --danger: #b0301f;
+  --danger-doux: #fbe7e3;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --fond: #14130f;
-    --surface: #1c1a16;
-    --surface-2: #26241f;
-    --bordure: #34312b;
-    --bordure-forte: #4a463e;
-    --texte: #f2efe8;
-    --texte-doux: #aba59a;
-    --accent: #5bbccf;
-    --sur-accent: #0a1d22;
-    --accent-doux: #14353c;
-    --succes: #74c892;
-    --succes-doux: #17321f;
-    --alerte: #e6b35e;
-    --alerte-doux: #3a2b10;
+    --fond: #0c1411;
+    --surface: #121c18;
+    --surface-2: #19251f;
+    --bordure: #24332c;
+    --bordure-forte: #3a4b43;
+    --texte: #eef3f0;
+    --texte-doux: #a3b1aa;
+    --accent: #4cc495;
+    --sur-accent: #062218;
+    --accent-doux: #12342a;
+    --profond: #0a2c22;
+    --sur-profond: #eef3f0;
+    --profond-doux: #a9c3b8;
+    --cta: #f2b04a;
+    --sur-cta: #1f1707;
+    --succes: #6fd09a;
+    --succes-doux: #123222;
+    --alerte: #f0be5e;
+    --alerte-doux: #33270f;
     --danger: #f2917f;
-    --danger-doux: #3f1c16;
+    --danger-doux: #3d1b16;
     color-scheme: dark;
   }
 }
@@ -67,9 +76,14 @@
   --color-alerte-doux: var(--alerte-doux);
   --color-danger: var(--danger);
   --color-danger-doux: var(--danger-doux);
+  --color-profond: var(--profond);
+  --color-sur-profond: var(--sur-profond);
+  --color-profond-doux: var(--profond-doux);
+  --color-cta: var(--cta);
+  --color-sur-cta: var(--sur-cta);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-titre: var(--font-dm-sans), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -80,6 +94,17 @@
     background: var(--fond);
     color: var(--texte);
     font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titre);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+  p {
+    text-wrap: pretty;
   }
   :focus-visible {
     outline: 2px solid var(--accent);
@@ -101,17 +126,21 @@
   :root {
     --fond: #ffffff;
     --surface: #ffffff;
-    --surface-2: #f2efe9;
-    --bordure: #e2ddd4;
-    --texte: #1c1a17;
-    --texte-doux: #5c574e;
-    --accent: #0e5a6b;
-    --succes: #1d6638;
-    --succes-doux: #e3f1e7;
-    --alerte: #7f5300;
-    --alerte-doux: #faefd6;
-    --danger: #a3301d;
-    --danger-doux: #fae5e0;
+    --surface-2: #f1ede4;
+    --bordure: #e7e2d8;
+    --texte: #12261f;
+    --texte-doux: #5b6560;
+    --accent: #0b5d45;
+    --accent-doux: #e3f0ea;
+    --profond: #073d30;
+    --sur-profond: #f1f5f2;
+    --profond-doux: #b9cec5;
+    --succes: #17683f;
+    --succes-doux: #e2f2e8;
+    --alerte: #85560a;
+    --alerte-doux: #fcf1d9;
+    --danger: #b0301f;
+    --danger-doux: #fbe7e3;
     color-scheme: light;
   }
   .pas-a-l-impression {
