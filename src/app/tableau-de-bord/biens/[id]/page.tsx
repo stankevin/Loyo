@@ -10,6 +10,7 @@ import { formaterDate, formaterMois, formaterMontant } from "@/lib/format";
 import { LIBELLES_TYPE_BIEN, type TypeBien } from "@/lib/types";
 import { estUuid } from "@/lib/validation";
 import { supprimerBien, terminerBail } from "../../actions";
+import { BadgeAnnonce, etatAnnonce } from "../../annonces/badge";
 
 export const metadata: Metadata = { title: "Fiche du bien" };
 
@@ -33,7 +34,7 @@ async function FicheBien({ params }: { params: PageProps<"/tableau-de-bord/biens
     .maybeSingle();
   if (!bien) notFound();
 
-  const [{ data: proprio }, { data: bail }, { data: historique }] = await Promise.all([
+  const [{ data: proprio }, { data: bail }, { data: historique }, { data: annonce }] = await Promise.all([
     supabase.from("proprietaires").select("id, nom_complet, pays, telephone").eq("id", bien.proprietaire_id).maybeSingle(),
     supabase.from("baux").select("id, locataire_id, loyer_mensuel, jour_echeance, debut").eq("bien_id", id).is("fin", null).maybeSingle(),
     supabase
@@ -42,6 +43,7 @@ async function FicheBien({ params }: { params: PageProps<"/tableau-de-bord/biens
       .eq("bien_id", id)
       .order("mois", { ascending: false })
       .limit(24),
+    supabase.from("annonces").select("id, publiee, loyer").eq("bien_id", id).maybeSingle(),
   ]);
   const { data: locataire } = bail
     ? await supabase.from("locataires").select("id, nom_complet, telephone").eq("id", bail.locataire_id).maybeSingle()
@@ -120,6 +122,28 @@ async function FicheBien({ params }: { params: PageProps<"/tableau-de-bord/biens
           )}
         </section>
       </div>
+
+      <section className={`${cls.carte} mt-4 flex flex-wrap items-center justify-between gap-3 p-5`}>
+        <div className="min-w-0">
+          <h2 className="flex flex-wrap items-center gap-2 text-sm font-medium text-texte-doux">
+            Annonce
+            {annonce ? <BadgeAnnonce etat={etatAnnonce(annonce, Boolean(bail))} /> : null}
+          </h2>
+          <p className="mt-1 text-sm">
+            {annonce
+              ? `Loyer demandé : ${formaterMontant(annonce.loyer)}.`
+              : bail
+                ? "Prépare l'annonce si le locataire part bientôt : elle restera cachée jusqu'à la fin du bail."
+                : "Ce bien est libre : publie-le avec photos et loyer sur ta page d'annonces."}
+          </p>
+        </div>
+        <Link
+          href={`/tableau-de-bord/biens/${bien.id}/annonce`}
+          className={annonce || bail ? cls.secondaire : cls.principal}
+        >
+          {annonce ? "Gérer l'annonce" : "Créer l'annonce"}
+        </Link>
+      </section>
 
       <section className="mt-6">
         <h2 className="mb-3 text-base font-semibold">Historique des loyers</h2>

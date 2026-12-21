@@ -7,7 +7,7 @@ Loyo : le suivi des loyers pour les agences immobilières (Abidjan d'abord). Nex
 - Chaque table métier a `user_id uuid not null default auth.uid()`, la RLS activée et 4 policies (select, insert, update, delete) `to authenticated` sur `(select auth.uid()) = user_id`.
 - Isolation entre agences aussi par clés étrangères composées `(x_id, user_id)`.
 - Chaque Server Action et chaque page protégée appelle `exigerUtilisateur()` (src/lib/auth.ts). Chaque champ est validé côté serveur, avec un message d'erreur utile en français.
-- Les seules routes publiques sans compte : le site, `/connexion`, `/inscription`, `/auth/*`, `/rapport/[jeton]`. Tout `/tableau-de-bord` passe par `src/proxy.ts`.
+- Les seules routes publiques sans compte : le site, `/connexion`, `/inscription`, `/auth/*`, `/rapport/[jeton]`, `/annonces/[page]` (annonces publiées, lues par la fonction `annonces_publiques`). Tout `/tableau-de-bord` passe par `src/proxy.ts`.
 - On ne modifie **jamais** une migration déjà appliquée : on crée la suivante (`0003_…`, `0004_…`).
 
 ## Conventions Next.js 16

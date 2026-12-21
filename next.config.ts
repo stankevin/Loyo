@@ -9,7 +9,21 @@ const entetesSecurite = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
 ];
 
+// Photos des annonces : servies par le stockage Supabase du projet.
+const hoteSupabase = (() => {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").hostname;
+  } catch {
+    return null;
+  }
+})();
+
 const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: hoteSupabase
+      ? [{ protocol: "https", hostname: hoteSupabase, pathname: "/storage/v1/object/public/annonces/**" }]
+      : [],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,

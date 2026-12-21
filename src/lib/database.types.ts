@@ -15,6 +15,100 @@ export type Database = {
   };
   public: {
     Tables: {
+      annonce_photos: {
+        Row: {
+          annonce_id: string
+          chemin: string
+          cree_le: string
+          id: string
+          ordre: number
+          user_id: string
+        }
+        Insert: {
+          annonce_id: string
+          chemin: string
+          cree_le?: string
+          id?: string
+          ordre?: number
+          user_id?: string
+        }
+        Update: {
+          annonce_id?: string
+          chemin?: string
+          cree_le?: string
+          id?: string
+          ordre?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "annonce_photos_annonce_id_user_id_fkey"
+            columns: ["annonce_id", "user_id"]
+            isOneToOne: false
+            referencedRelation: "annonces"
+            referencedColumns: ["id", "user_id"]
+          },
+        ]
+      }
+      annonces: {
+        Row: {
+          avance_mois: number
+          bien_id: string
+          caution_mois: number
+          chambres: number
+          cree_le: string
+          description: string | null
+          disponible_le: string | null
+          douches: number
+          equipements: string[]
+          id: string
+          loyer: number
+          modifiee_le: string
+          publiee: boolean
+          user_id: string
+        }
+        Insert: {
+          avance_mois?: number
+          bien_id: string
+          caution_mois?: number
+          chambres?: number
+          cree_le?: string
+          description?: string | null
+          disponible_le?: string | null
+          douches?: number
+          equipements?: string[]
+          id?: string
+          loyer: number
+          modifiee_le?: string
+          publiee?: boolean
+          user_id?: string
+        }
+        Update: {
+          avance_mois?: number
+          bien_id?: string
+          caution_mois?: number
+          chambres?: number
+          cree_le?: string
+          description?: string | null
+          disponible_le?: string | null
+          douches?: number
+          equipements?: string[]
+          id?: string
+          loyer?: number
+          modifiee_le?: string
+          publiee?: boolean
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "annonces_bien_id_user_id_fkey"
+            columns: ["bien_id", "user_id"]
+            isOneToOne: false
+            referencedRelation: "biens"
+            referencedColumns: ["id", "user_id"]
+          },
+        ]
+      }
       baux: {
         Row: {
           bien_id: string;
@@ -217,6 +311,7 @@ export type Database = {
         Row: {
           cree_le: string;
           nom_agence: string;
+          page_annonces: string | null;
           plan: string;
           telephone: string | null;
           user_id: string;
@@ -224,6 +319,7 @@ export type Database = {
         Insert: {
           cree_le?: string;
           nom_agence?: string;
+          page_annonces?: string | null;
           plan?: string;
           telephone?: string | null;
           user_id?: string;
@@ -231,6 +327,7 @@ export type Database = {
         Update: {
           cree_le?: string;
           nom_agence?: string;
+          page_annonces?: string | null;
           plan?: string;
           telephone?: string | null;
           user_id?: string;
@@ -296,6 +393,31 @@ export type Database = {
       };
     };
     Functions: {
+      annonces_publiques: {
+        Args: { p_page: string }
+        Returns: {
+          agence_nom: string
+          agence_telephone: string | null
+          annonce_id: string | null
+          avance_mois: number | null
+          caution_mois: number | null
+          chambres: number | null
+          description: string | null
+          disponible_le: string | null
+          douches: number | null
+          equipements: string[] | null
+          loyer: number | null
+          modifiee_le: string | null
+          photos: string[] | null
+          quartier: string | null
+          type: string | null
+          ville: string | null
+        }[]
+      }
+      assurer_page_annonces: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       generer_echeances: { Args: { p_mois: string }; Returns: number };
       rapport_proprietaire: {
         Args: { p_jeton: string; p_mois: string };

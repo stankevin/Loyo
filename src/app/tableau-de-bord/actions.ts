@@ -9,6 +9,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { exigerUtilisateur } from "@/lib/auth";
 import { lireProfil } from "@/lib/donnees";
+import { effacerFichiersPhotos } from "@/lib/annonces-serveur";
 import { aujourdhui, decalerMois, moisCourant } from "@/lib/dates";
 import { formaterMontant } from "@/lib/format";
 import { MOYENS_PAIEMENT, TYPES_BIEN } from "@/lib/types";
@@ -278,6 +279,9 @@ export async function supprimerBien(_etat: Etat, donnees: FormData): Promise<Eta
     if ((count ?? 0) > 0) {
       return { erreur: "Ce bien a un bail en cours. Termine le bail avant de supprimer le bien." };
     }
+    // Les lignes d'annonce partent avec le bien (cascade) ; les fichiers photos, non : on les efface d'abord.
+    const { data: annonce } = await supabase.from("annonces").select("id").eq("bien_id", id).maybeSingle();
+    if (annonce) await effacerFichiersPhotos(supabase, annonce.id);
     const { error } = await supabase.from("biens").delete().eq("id", id);
     if (error) return { erreur: messageErreurBase(error) };
   } catch (e) {

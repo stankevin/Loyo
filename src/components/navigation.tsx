@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarCheck, House, KeyRound, Users } from "lucide-react";
+import { CalendarCheck, House, KeyRound, Megaphone, Users } from "lucide-react";
 import { Suspense } from "react";
 
 const ONGLETS = [
@@ -10,6 +10,7 @@ const ONGLETS = [
   { href: "/tableau-de-bord/biens", libelle: "Biens", Icone: House },
   { href: "/tableau-de-bord/locataires", libelle: "Locataires", Icone: Users },
   { href: "/tableau-de-bord/proprietaires", libelle: "Propriétaires", Icone: KeyRound },
+  { href: "/tableau-de-bord/annonces", libelle: "Annonces", Icone: Megaphone },
 ] as const;
 
 function actif(chemin: string, href: string) {
@@ -71,7 +72,7 @@ function Bas({ chemin }: { chemin: string }) {
       aria-label="Navigation principale"
       className="fixed inset-x-0 bottom-0 z-20 border-t border-bordure bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden pas-a-l-impression"
     >
-      <ul className="grid grid-cols-4">
+      <ul className="grid grid-cols-5">
         {ONGLETS.map((o) => {
           const estActif = actif(chemin, o.href);
           return (
@@ -79,7 +80,7 @@ function Bas({ chemin }: { chemin: string }) {
               <Link
                 href={o.href}
                 aria-current={estActif ? "page" : undefined}
-                className={`flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold ${
+                className={`flex min-h-16 flex-col items-center justify-center gap-1 text-[10.5px] font-semibold ${
                   estActif ? "text-accent" : "text-texte-doux"
                 }`}
               >

@@ -12,7 +12,7 @@ import {
  * 2. Renvoie vers /connexion toute visite de /tableau-de-bord sans session.
  * 3. Renvoie vers /tableau-de-bord une personne déjà connectée qui ouvre /connexion ou /inscription.
  *
- * Tout le reste est public : le site, /auth/*, et /rapport/[jeton] (le rapport
+ * Tout le reste est public : le site, /auth/*, /annonces/[page] (les annonces publiées d'une agence) et /rapport/[jeton] (le rapport
  * propriétaire, protégé par son jeton secret et non par un compte).
  */
 export async function proxy(requete: NextRequest) {
