@@ -18,13 +18,13 @@ export default function MiseEnPageEspace({ children }: LayoutProps<"/tableau-de-
         </Link>
         <NavigationLaterale />
         <div className="mt-auto">
-          <Suspense fallback={<div className="h-16 rounded-2xl bg-surface-2" />}>
+          <Suspense fallback={<div className="h-16 rounded-lg bg-surface-2" />}>
             <Agence />
           </Suspense>
           <form action={seDeconnecter} className="mt-2">
             <button
               type="submit"
-              className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-sm font-medium text-texte-doux transition-colors hover:bg-surface-2 hover:text-texte"
+              className="flex min-h-11 w-full items-center gap-3 rounded px-3 text-sm font-medium text-texte-doux transition-colors hover:bg-surface-2 hover:text-texte"
             >
               <LogOut aria-hidden="true" className="size-[18px]" />
               Se déconnecter
@@ -43,7 +43,7 @@ export default function MiseEnPageEspace({ children }: LayoutProps<"/tableau-de-
             <button
               type="submit"
               aria-label="Se déconnecter"
-              className="grid size-11 place-items-center rounded-xl text-texte-doux transition-colors hover:bg-surface-2 hover:text-texte"
+              className="grid size-11 place-items-center rounded text-texte-doux transition-colors hover:bg-surface-2 hover:text-texte"
             >
               <LogOut aria-hidden="true" className="size-5" />
             </button>
@@ -60,14 +60,14 @@ async function Agence() {
   const { supabase, utilisateur } = await exigerUtilisateur();
   const profil = await lireProfil(supabase, utilisateur.id);
   return (
-    <div className="flex min-w-0 items-center gap-3 rounded-2xl bg-surface-2 p-3">
-      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-cta font-titre font-bold text-sur-cta">
+    <div className="flex min-w-0 items-center gap-3 rounded-lg bg-surface-2 p-3">
+      <span className="grid size-9 shrink-0 place-items-center rounded bg-accent font-bold text-sur-accent">
         {profil.nomAgence.trim().charAt(0).toUpperCase() || "L"}
       </span>
       <div className="min-w-0">
         <p className="truncate text-sm font-semibold">{profil.nomAgence}</p>
         <p className="truncate text-xs text-texte-doux">
-          Plan {plans[profil.plan].nom} · {profil.limiteBiens} biens
+          Plan {plans[profil.plan].nom}, {profil.limiteBiens} biens
         </p>
       </div>
     </div>

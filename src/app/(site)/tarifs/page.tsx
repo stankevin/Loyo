@@ -20,31 +20,29 @@ const INCLUS = [
 
 export default function PageTarifs() {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
-      <p className={`${cls.surtitre} text-center`}>Tarifs</p>
-      <h1 className="mx-auto mt-3 max-w-2xl text-center text-4xl font-bold sm:text-5xl">Un prix clair, selon tes logements</h1>
-      <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-texte-doux">
-        Tu paies selon le nombre de biens que tu gères. Toutes les fonctions sont incluses dans chaque plan. Prix en{" "}
-        {site.devise}, sans engagement.
+    <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20">
+      <h1 className="max-w-3xl text-[2.6rem] leading-[1.05] sm:text-6xl">Un prix selon le nombre de logements que tu gères</h1>
+      <p className="mt-5 max-w-2xl text-lg text-texte-doux">
+        Toutes les fonctions sont incluses dans chaque plan. Prix en {site.devise}, sans engagement : tu arrêtes quand
+        tu veux.
       </p>
 
       <TableauTarifs />
 
-      <section className="mt-16 grid gap-4 md:grid-cols-2">
-        <div className={`${cls.carte} p-6 sm:p-8`}>
-          <h2 className="text-lg font-semibold">Inclus dans tous les plans</h2>
-          <ul className="mt-3 space-y-2 text-texte-doux">
+      <section className="mt-16 grid gap-10 border-t-2 border-texte pt-10 md:grid-cols-2 md:gap-12">
+        <div>
+          <h2 className="text-2xl">Inclus dans tous les plans</h2>
+          <ul className="mt-4 divide-y divide-bordure border-y border-bordure">
             {INCLUS.map((i) => (
-              <li key={i} className="flex gap-2">
-                <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
+              <li key={i} className="py-3">
                 {i}
               </li>
             ))}
           </ul>
         </div>
-        <div className="rounded-2xl bg-surface-2 p-6 sm:p-8">
-          <h2 className="text-lg font-semibold">Pas encore dans Loyo</h2>
-          <p className="mt-3 text-texte-doux">
+        <div>
+          <h2 className="text-2xl">Pas encore dans Loyo</h2>
+          <p className="mt-4 text-texte-doux">
             Le paiement des loyers en ligne, la comptabilité, les contrats et plusieurs utilisateurs par agence. On
             préfère te le dire maintenant.
           </p>
@@ -54,7 +52,7 @@ export default function PageTarifs() {
         </div>
       </section>
 
-      <div className="mt-12 text-center">
+      <div className="mt-14">
         <Link href="/inscription" className={cls.cta}>
           Créer mon agence gratuitement
         </Link>

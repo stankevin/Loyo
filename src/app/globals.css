@@ -1,58 +1,54 @@
 @import "tailwindcss";
 
 /*
- * Loyo · jetons de couleur (design Banani)
- * Fond crème, vert profond, ambre pour l'action principale.
- * Contraste mesuré (WCAG) pour chaque paire texte / fond, clair et sombre : toutes ≥ 4,5:1 (AA).
+ * Loyo · jetons de couleur, direction « Le registre » (docs/direction-design.md).
+ * Papier de cahier, encre bleue, marge rouge. Bleu = agir, rouge = en retard, vert = payé, ocre = partiel.
+ * Contraste mesuré (WCAG), clair et sombre : textes ≥ 4,5:1, bordures de champ ≥ 3:1.
  */
 :root {
-  --fond: #f8f6f1;
+  --fond: #f5f7fa;
   --surface: #ffffff;
-  --surface-2: #f1ede4;
-  --bordure: #e7e2d8;
-  --bordure-forte: #cfc7b8;
-  --texte: #12261f;
-  --texte-doux: #5b6560;
-  --accent: #0b5d45;
+  --surface-2: #ebf0f7;
+  --bordure: #cbd7ea;
+  --bordure-forte: #7487ad;
+  --texte: #14234f;
+  --texte-doux: #4a587a;
+  --accent: #1f3a93;
   --sur-accent: #ffffff;
-  --accent-doux: #e3f0ea;
-  --profond: #073d30;
-  --sur-profond: #f1f5f2;
-  --profond-doux: #b9cec5;
-  --cta: #f0a93b;
-  --sur-cta: #1f1707;
-  --succes: #17683f;
-  --succes-doux: #e2f2e8;
-  --alerte: #85560a;
-  --alerte-doux: #fcf1d9;
-  --danger: #b0301f;
-  --danger-doux: #fbe7e3;
+  --accent-doux: #e3e9f8;
+  --profond: #14234f;
+  --sur-profond: #f5f7fa;
+  --profond-doux: #b8c4e2;
+  --succes: #2e6b30;
+  --succes-doux: #e4f1e4;
+  --alerte: #8a5300;
+  --alerte-doux: #fbf0dc;
+  --danger: #b42318;
+  --danger-doux: #fce8e6;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --fond: #0c1411;
-    --surface: #121c18;
-    --surface-2: #19251f;
-    --bordure: #24332c;
-    --bordure-forte: #3a4b43;
-    --texte: #eef3f0;
-    --texte-doux: #a3b1aa;
-    --accent: #4cc495;
-    --sur-accent: #062218;
-    --accent-doux: #12342a;
-    --profond: #0a2c22;
-    --sur-profond: #eef3f0;
-    --profond-doux: #a9c3b8;
-    --cta: #f2b04a;
-    --sur-cta: #1f1707;
-    --succes: #6fd09a;
-    --succes-doux: #123222;
-    --alerte: #f0be5e;
-    --alerte-doux: #33270f;
-    --danger: #f2917f;
-    --danger-doux: #3d1b16;
+    --fond: #0e1525;
+    --surface: #131c30;
+    --surface-2: #1a2540;
+    --bordure: #2a3756;
+    --bordure-forte: #62739f;
+    --texte: #e6ecf7;
+    --texte-doux: #a9b6d3;
+    --accent: #93aeff;
+    --sur-accent: #0e1525;
+    --accent-doux: #1c2a55;
+    --profond: #18264a;
+    --sur-profond: #f5f7fa;
+    --profond-doux: #b8c4e2;
+    --succes: #86d08a;
+    --succes-doux: #17301b;
+    --alerte: #f2c26b;
+    --alerte-doux: #33260e;
+    --danger: #ff8f84;
+    --danger-doux: #3b1a1a;
     color-scheme: dark;
   }
 }
@@ -79,11 +75,10 @@
   --color-profond: var(--profond);
   --color-sur-profond: var(--sur-profond);
   --color-profond-doux: var(--profond-doux);
-  --color-cta: var(--cta);
-  --color-sur-cta: var(--sur-cta);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-titre: var(--font-dm-sans), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Une seule famille : Libre Franklin, la grotesque des formulaires et des reçus. */
+  --font-sans: var(--font-franklin), ui-sans-serif, system-ui, sans-serif;
+  --font-titre: var(--font-franklin), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -95,13 +90,15 @@
     color: var(--texte);
     font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
+    line-height: 1.55;
   }
   h1,
   h2,
   h3 {
     font-family: var(--font-titre);
+    font-weight: 800;
     text-wrap: balance;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
   p {
     text-wrap: pretty;
@@ -124,23 +121,25 @@
 @media print {
   /* À l'impression : toujours le thème clair, fond blanc. */
   :root {
-    --fond: #ffffff;
-    --surface: #ffffff;
-    --surface-2: #f1ede4;
-    --bordure: #e7e2d8;
-    --texte: #12261f;
-    --texte-doux: #5b6560;
-    --accent: #0b5d45;
-    --accent-doux: #e3f0ea;
-    --profond: #073d30;
-    --sur-profond: #f1f5f2;
-    --profond-doux: #b9cec5;
-    --succes: #17683f;
-    --succes-doux: #e2f2e8;
-    --alerte: #85560a;
-    --alerte-doux: #fcf1d9;
-    --danger: #b0301f;
-    --danger-doux: #fbe7e3;
+  --fond: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #ebf0f7;
+  --bordure: #cbd7ea;
+  --bordure-forte: #7487ad;
+  --texte: #14234f;
+  --texte-doux: #4a587a;
+  --accent: #1f3a93;
+  --sur-accent: #ffffff;
+  --accent-doux: #e3e9f8;
+  --profond: #14234f;
+  --sur-profond: #f5f7fa;
+  --profond-doux: #b8c4e2;
+  --succes: #2e6b30;
+  --succes-doux: #e4f1e4;
+  --alerte: #8a5300;
+  --alerte-doux: #fbf0dc;
+  --danger: #b42318;
+  --danger-doux: #fce8e6;
     color-scheme: light;
   }
   .pas-a-l-impression {

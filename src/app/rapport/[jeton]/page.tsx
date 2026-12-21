@@ -21,7 +21,7 @@ export default function PageRapport({ params, searchParams }: PageProps<"/rappor
   return (
     <div className="min-h-dvh bg-fond">
       <main className="mx-auto max-w-2xl px-4 py-8 sm:py-12">
-        <Suspense fallback={<div aria-busy="true" className="h-64 rounded-xl bg-surface-2" />}>
+        <Suspense fallback={<div aria-busy="true" className="h-64 rounded bg-surface-2" />}>
           <Rapport params={params} searchParams={searchParams} />
         </Suspense>
       </main>
@@ -68,8 +68,8 @@ async function Rapport({
     <article>
       <header className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent">
-            {agence ? `Rapport · ${agence}` : "Rapport des loyers"}
+          <p className="text-sm font-semibold text-texte-doux">
+            {agence ? `Rapport de ${agence}` : "Rapport des loyers"}
           </p>
           <h1 className="mt-1.5 text-3xl font-bold">{proprietaire}</h1>
           <p className="mt-1 text-texte-doux first-letter:uppercase">{formaterMois(mois)}</p>
@@ -90,14 +90,14 @@ async function Rapport({
         ) : null}
       </nav>
 
-      <dl className="mt-6 rounded-3xl bg-profond p-5 text-sur-profond sm:p-6">
+      <dl className="mt-6 rounded-lg bg-profond p-5 text-sur-profond sm:p-6">
         <dt className="text-sm text-profond-doux">Total encaissé</dt>
         <dd className="chiffres mt-1 font-titre text-4xl font-bold">{formaterMontant(encaisse)}</dd>
         <dt className="sr-only">Total dû</dt>
         <dd className="chiffres mt-1 text-sm text-profond-doux">sur {formaterMontant(du)} attendus</dd>
         <dd aria-hidden="true" className="mt-4 h-2 overflow-hidden rounded-full bg-sur-profond/15">
           <span
-            className="block h-full rounded-full bg-cta"
+            className="block h-full rounded-full bg-sur-profond"
             style={{ width: `${du > 0 ? Math.min(100, Math.round((encaisse / du) * 100)) : 0}%` }}
           />
         </dd>

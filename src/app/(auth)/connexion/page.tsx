@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Connexion" };
 export default function PageConnexion({ searchParams }: PageProps<"/connexion">) {
   return (
     <div>
-      <h1 className="text-3xl font-bold">Connexion</h1>
+      <h1 className="text-3xl">Connexion</h1>
       <p className="mt-2 text-texte-doux">Retrouve les loyers de ton agence.</p>
       {!supabaseConfigure() ? (
         <p className="mt-4 rounded-lg bg-alerte-doux px-3 py-2 text-sm text-alerte">

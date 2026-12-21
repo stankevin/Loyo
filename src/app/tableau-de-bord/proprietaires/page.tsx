@@ -65,8 +65,8 @@ async function ListeProprietaires() {
                     <div className="min-w-0">
                     <p className="font-semibold">{p.nom_complet}</p>
                     <p className="text-sm text-texte-doux">
-                      {p.pays} · {n} bien{n > 1 ? "s" : ""}
-                      {p.telephone ? <> · <span className="chiffres">{formaterTelephone(p.telephone)}</span></> : null}
+                      {p.pays}, {n} bien{n > 1 ? "s" : ""}
+                      {p.telephone ? <>, <span className="chiffres">{formaterTelephone(p.telephone)}</span></> : null}
                     </p>
                     </div>
                   </div>

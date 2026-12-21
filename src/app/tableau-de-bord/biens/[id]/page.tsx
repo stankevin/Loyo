@@ -58,8 +58,8 @@ async function FicheBien({ params }: { params: PageProps<"/tableau-de-bord/biens
       </p>
       <EnTete
         titre={bien.nom}
-        sousTitre={`${LIBELLES_TYPE_BIEN[bien.type as TypeBien] ?? bien.type} · ${bien.quartier}, ${bien.ville}${
-          bien.adresse ? ` · ${bien.adresse}` : ""
+        sousTitre={`${LIBELLES_TYPE_BIEN[bien.type as TypeBien] ?? bien.type}, ${bien.quartier}, ${bien.ville}${
+          bien.adresse ? `, ${bien.adresse}` : ""
         }`}
         actions={
           <Link href={`/tableau-de-bord/biens/${bien.id}/modifier`} className={cls.secondaire}>

@@ -59,7 +59,7 @@ async function ListeLocataires() {
                   <p className="font-semibold">{l.nom_complet}</p>
                   <p className="text-sm text-texte-doux">
                     <span className="chiffres">{formaterTelephone(l.telephone)}</span>
-                    {" · "}
+                    {", "}
                     {bienId ? (
                       <Link href={`/tableau-de-bord/biens/${bienId}`} className="hover:underline">
                         {nomBien.get(bienId)}

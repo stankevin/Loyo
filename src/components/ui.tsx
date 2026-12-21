@@ -2,23 +2,22 @@ import type { ReactNode } from "react";
 import type { Statut } from "@/lib/types";
 
 // Classes partagées. Zones tactiles : min-h-11 = 44 px.
+// Arrondis hiérarchisés (docs/direction-design.md) : 4 px pour les contrôles et les badges, 8 px pour les panneaux.
 export const cls = {
   principal:
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-4 text-sm font-semibold text-sur-accent transition-[opacity,transform] hover:opacity-92 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60",
-  /** L'action la plus importante d'un écran : ambre, une seule à la fois. */
-  cta: "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cta px-5 text-base font-semibold text-sur-cta transition-[filter,transform] hover:brightness-105 active:scale-[0.98]",
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded bg-accent px-4 text-sm font-semibold text-sur-accent transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60",
+  /** L'action principale d'une page : la même encre bleue, en plus grand. Une seule par écran. */
+  cta: "inline-flex min-h-12 items-center justify-center gap-2 rounded bg-accent px-6 text-base font-semibold text-sur-accent transition-opacity hover:opacity-90",
   secondaire:
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-bordure bg-surface px-4 text-sm font-semibold text-texte transition-colors hover:border-bordure-forte hover:bg-surface-2 disabled:opacity-60",
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded border border-bordure-forte bg-surface px-4 text-sm font-semibold text-texte transition-colors hover:bg-surface-2 disabled:opacity-60",
   danger:
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-danger/40 bg-surface px-4 text-sm font-medium text-danger transition-colors hover:bg-danger-doux disabled:opacity-60",
-  lien: "font-medium text-accent underline-offset-4 hover:underline",
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded border border-danger/50 bg-surface px-4 text-sm font-semibold text-danger transition-colors hover:bg-danger-doux disabled:opacity-60",
+  lien: "font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent",
   champ:
-    "min-h-12 w-full rounded-xl border border-bordure-forte bg-surface px-3.5 text-base text-texte placeholder:text-texte-doux/70 transition-colors focus:border-accent",
-  libelle: "mb-1 block text-sm font-medium text-texte",
+    "min-h-12 w-full rounded border border-bordure-forte bg-surface px-3.5 text-base text-texte placeholder:text-texte-doux/70 transition-colors focus:border-accent",
+  libelle: "mb-1 block text-sm font-semibold text-texte",
   aide: "mt-1 text-xs text-texte-doux",
-  carte: "rounded-2xl border border-bordure bg-surface",
-  /** Petit sur-titre de section, en capitales espacées. */
-  surtitre: "text-xs font-semibold uppercase tracking-[0.14em] text-accent",
+  carte: "rounded-lg border border-bordure bg-surface",
 };
 
 const STATUTS: Record<Statut | "vacant", { libelle: string; classe: string }> = {
@@ -34,7 +33,7 @@ export function BadgeStatut({ statut }: { statut: string | null | undefined }) {
   const s = STATUTS[(statut ?? "a_venir") as Statut] ?? STATUTS.a_venir;
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${s.classe}`}
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-[3px] px-2 py-0.5 text-xs font-semibold ring-1 ring-current/25 ring-inset ${s.classe}`}
     >
       <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
       {s.libelle}
@@ -72,7 +71,7 @@ export function EnTete({
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
-        <h1 className="text-2xl font-semibold sm:text-[1.75rem]">{titre}</h1>
+        <h1 className="text-[1.75rem] leading-tight sm:text-3xl">{titre}</h1>
         {sousTitre ? <p className="mt-1 text-sm text-texte-doux">{sousTitre}</p> : null}
       </div>
       {actions ? <div className="flex flex-wrap gap-2">{actions}</div> : null}
@@ -83,9 +82,9 @@ export function EnTete({
 export function Squelette({ lignes = 4 }: { lignes?: number }) {
   return (
     <div aria-busy="true" aria-label="Chargement" className="space-y-3">
-      <div className="h-7 w-48 animate-pulse rounded-lg bg-surface-2" />
+      <div className="h-7 w-48 animate-pulse rounded bg-surface-2" />
       {Array.from({ length: lignes }, (_, i) => (
-        <div key={i} className="h-16 animate-pulse rounded-2xl bg-surface-2" />
+        <div key={i} className="h-16 animate-pulse rounded-lg bg-surface-2" />
       ))}
     </div>
   );
@@ -94,7 +93,7 @@ export function Squelette({ lignes = 4 }: { lignes?: number }) {
 export function Vide({ titre, texte, actions }: { titre: string; texte: string; actions?: ReactNode }) {
   return (
     <div className={`${cls.carte} px-5 py-12 text-center`}>
-      <p className="font-titre text-lg font-semibold">{titre}</p>
+      <p className="text-lg font-bold">{titre}</p>
       <p className="mx-auto mt-1 max-w-sm text-sm text-texte-doux">{texte}</p>
       {actions ? <div className="mt-5 flex flex-wrap justify-center gap-2">{actions}</div> : null}
     </div>

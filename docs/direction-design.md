@@ -1,0 +1,108 @@
+# Loyo · direction de design « Le registre »
+
+Plan écrit avant le code, en suivant `.claude/skills/frontend-design/SKILL.md`.
+Les règles de `CLAUDE.md` (jetons, badges de statut, 44 px, pas de dégradé) passent avant tout.
+
+## Le sujet
+
+- **Produit** : le suivi des loyers d'une agence immobilière d'Abidjan qui gère 30 à 200 logements.
+- **Public** : le gérant ou la gérante d'agence, surtout sur téléphone. Aujourd'hui, ses loyers vivent dans un
+  cahier à grands carreaux, écrits au stylo bille bleu, avec une marge rouge, et dans WhatsApp.
+- **Travail du site** : faire créer une agence (et charger l'exemple Kaya Immo).
+- **Travail de l'application** : voir qui n'a pas payé, relancer, noter le paiement.
+
+Le monde visuel vient de là : **le registre des loyers**. Papier réglé, encre bleue, marge rouge, tampon
+« Payé ». Pas un tableau de bord SaaS.
+
+## Couleurs (5 valeurs de base)
+
+| Nom      | Clair     | Sombre    | Rôle |
+|----------|-----------|-----------|------|
+| Papier   | `#F5F7FA` | `#0E1525` | Fond. Blanc froid de cahier, pas crème. La nuit : encre marine, pas noir teinté. |
+| Encre    | `#14234F` | `#E6ECF7` | Texte. Le bleu-noir du stylo bille. |
+| Bic      | `#1F3A93` | `#93AEFF` | La seule couleur d'action (boutons, liens, onglet actif). |
+| Réglure  | `#CBD7EA` | `#2A3756` | Les lignes du cahier : séparations, bordures. |
+| Marge    | `#B42318` | `#FF8F84` | Rouge = en retard, et rien d'autre. |
+
+Plus deux couleurs de statut prises au logo et au métier : **collines** `#2E6B30` (payé) et **ocre**
+`#8A5300` (partiel). L'ambre, le vert profond et le crème de la version Banani disparaissent.
+
+## Typographie
+
+Une seule famille : **Libre Franklin** (Google Fonts). C'est la grotesque des formulaires, des reçus et des
+registres imprimés. Elle a des chiffres tabulaires pour les colonnes de montants et des graisses très fortes
+pour les titres.
+
+- Titres : 800, approche −0,025 em, interlignage 1,05 à 1,1.
+- Texte : 400, 16 px, interlignage 1,55, lignes de moins de 70 caractères.
+- Libellés : 600, en minuscules (jamais de capitales espacées).
+- Échelle (Bringhurst) : 12 · 14 · 16 · 18 · 21 · 24 · 30 · 36 · 48 · 60 px.
+
+## Mise en page
+
+Tout est aligné à gauche, avec un bord droit irrégulier. Les montants sont alignés à droite, en colonne.
+Sur ordinateur, chaque section a une colonne de gauche pour son titre, comme la colonne des dates d'un
+registre. Sur téléphone, le titre passe au-dessus.
+
+```
+Accueil, ordinateur
+┌──────────────────────────────────────────────────────────────────┐
+│ [logo] Loyo                      Tarifs  Connexion  [Créer…]     │
+├──────────────────────────────────────────────────────────────────┤
+│ Chaque matin, tu sais       ┃ Décembre, Kaya Immo                │
+│ qui n'a pas payé            ┃ Adjoua Koné        75 000  [Retard]│
+│ son loyer.                  ┃ Serge Gnagne       80 000  [Retard]│
+│ Texte court.                ┃ Ibrahim Touré     175 000  [Partiel│
+│ [Créer mon agence]  Tarifs  ┃ Fatou Ouattara    350 000  [Payé]  │
+│                             ┃ Encaissé  1 480 000 sur 1 710 000  │
+├─────────────┬────────────────────────────────────────────────────┤
+│ Titre de    │ Contenu en lignes réglées, pas en cartes           │
+│ section     │ ────────────────────────────────────────────────── │
+└─────────────┴────────────────────────────────────────────────────┘
+```
+
+- **Ouverture** : le titre à gauche, à droite la page du registre (la pièce marquante du site).
+- **Ce que Loyo remplace** : un tableau à deux colonnes, Avant et Avec Loyo, une ligne par habitude.
+- **Ta matinée** : 8 h 10, 8 h 12, 14 h 00. C'est une vraie suite, donc les heures servent de repères.
+- **Abidjan** : une seule photo (la lagune) et quatre faits en liste. La photo des taxis en médaillon est retirée.
+- **Le propriétaire** : le texte et le rapport, à plat, sans cadre de téléphone.
+- **Tarifs** : un tableau réglé à trois colonnes. Le plan recommandé est marqué par un filet bleu et le mot
+  « Recommandé », pas par une carte sombre.
+- **Questions** : des lignes réglées qui s'ouvrent, sans cartes ni icônes.
+- **Dernier appel** : une bande simple, titre et bouton, sans panneau sombre ni cercles décoratifs.
+
+## Principes
+
+1. **Une seule audace : la page du registre** de l'ouverture, avec sa marge rouge, ses lignes et ses tampons.
+   Tout le reste est calme.
+2. **Les lignes portent la structure.** Des filets horizontaux à la place des cartes. Des arrondis faibles
+   et hiérarchisés : 4 px pour les champs et les badges, 8 px pour les panneaux. Aucune ombre.
+3. **Une couleur, un sens.** Bleu = agir. Rouge = en retard. Vert = payé. Ocre = partiel.
+4. **Pas de décor de gabarit.** Pas de sur-titres en capitales, pas de « A · B · C » (des virgules, ou des
+   colonnes), pas de « → » dans les boutons, pas de tuiles d'icônes.
+5. **Pas d'animation au défilement.** Seuls les gestes de la personne bougent (ouvrir, fermer, valider).
+6. **Les mots du métier.** « Encaisser », « Relancer », « Loyer en retard ». Un bouton dit ce qu'il fait.
+
+## Relecture du plan face au brief
+
+Exercice : « une page d'accueil pour un logiciel de gestion locative ». La réponse par défaut serait :
+fond crème ou blanc, bleu SaaS `#2563EB`, sur-titre en capitales, aperçu à tuiles de chiffres, trois cartes
+à icônes, trois cartes de tarifs dont une sombre, FAQ en cartes, panneau final sombre. C'était presque
+exactement la version Banani.
+
+Ce que j'ai changé, et pourquoi :
+
+- **Le bleu.** Premier jet : un bleu vif d'action, donc le bleu SaaS par défaut. Corrigé en bleu de
+  stylo bille `#1F3A93`, toujours posé sur du papier réglé avec une marge rouge : il se lit comme de
+  l'encre, pas comme une marque de logiciel.
+- **Le crème** (trait n° 1 du skill) devient un blanc froid de cahier.
+- **Les cartes identiques** (trait n° 4) deviennent des lignes réglées. Ça vient du sujet, un registre,
+  et pas d'une mise en page de journal : aucune colonne dense, arrondis conservés sur les contrôles.
+- **DM Sans + Inter**, deux sans-serif trop proches, deviennent une seule famille choisie pour le sujet
+  (formulaires et reçus).
+- **Le panneau final sombre à cercles** et **la photo en médaillon** sont du décor : retirés.
+
+## Notes pour les prochaines passes
+
+- Le logo (toits bleus, collines vertes) a fourni le vert « payé ». Garder ce lien.
+- Si on ajoute une illustration, la chercher dans le registre (tampon, reçu, page) plutôt qu'en abstrait.

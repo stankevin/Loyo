@@ -74,7 +74,7 @@ async function ListeBiens() {
                       <div className="min-w-0">
                         <p className="font-medium">{b.nom}</p>
                         <p className="truncate text-sm text-texte-doux">
-                          {b.quartier} · {nomProprio.get(b.proprietaire_id)}
+                          {b.quartier}, {nomProprio.get(b.proprietaire_id)}
                         </p>
                         <p className="truncate text-sm text-texte-doux">
                           {bail ? nomLoc.get(bail.locataire_id) : "Libre"}

@@ -39,7 +39,7 @@ function Laterale({ chemin }: { chemin: string }) {
             key={o.href}
             href={o.href}
             aria-current={estActif ? "page" : undefined}
-            className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition-colors ${
+            className={`flex min-h-11 items-center gap-3 rounded px-3 text-sm font-semibold transition-colors ${
               estActif ? "bg-accent text-sur-accent" : "text-texte-doux hover:bg-surface-2 hover:text-texte"
             }`}
           >
