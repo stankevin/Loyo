@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarCheck, House, KeyRound, Megaphone, Users } from "lucide-react";
+import { CalendarCheck, ChartColumn, House, KeyRound, Megaphone, Users } from "lucide-react";
 import { Suspense } from "react";
 
 const ONGLETS = [
   { href: "/tableau-de-bord", libelle: "Ce mois-ci", Icone: CalendarCheck },
+  { href: "/tableau-de-bord/synthese", libelle: "Synthèse", Icone: ChartColumn },
   { href: "/tableau-de-bord/biens", libelle: "Biens", Icone: House },
   { href: "/tableau-de-bord/locataires", libelle: "Locataires", Icone: Users },
   { href: "/tableau-de-bord/proprietaires", libelle: "Propriétaires", Icone: KeyRound },
@@ -41,10 +42,10 @@ function Laterale({ chemin }: { chemin: string }) {
             href={o.href}
             aria-current={estActif ? "page" : undefined}
             className={`flex min-h-11 items-center gap-3 rounded px-3 text-sm font-semibold transition-colors ${
-              estActif ? "bg-accent text-sur-accent" : "text-texte-doux hover:bg-surface-2 hover:text-texte"
+              estActif ? "bg-accent-doux text-texte" : "text-texte-doux hover:bg-surface-2 hover:text-texte"
             }`}
           >
-            <o.Icone aria-hidden="true" className="size-[18px] shrink-0" />
+            <o.Icone aria-hidden="true" className={`size-[18px] shrink-0 ${estActif ? "text-accent" : ""}`} />
             {o.libelle}
           </Link>
         );
@@ -72,7 +73,7 @@ function Bas({ chemin }: { chemin: string }) {
       aria-label="Navigation principale"
       className="fixed inset-x-0 bottom-0 z-20 border-t border-bordure bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden pas-a-l-impression"
     >
-      <ul className="grid grid-cols-5">
+      <ul className="grid grid-cols-6">
         {ONGLETS.map((o) => {
           const estActif = actif(chemin, o.href);
           return (
@@ -80,11 +81,11 @@ function Bas({ chemin }: { chemin: string }) {
               <Link
                 href={o.href}
                 aria-current={estActif ? "page" : undefined}
-                className={`flex min-h-16 flex-col items-center justify-center gap-1 text-[10.5px] font-semibold ${
+                className={`flex min-h-16 flex-col items-center justify-center gap-1 text-[10px] font-semibold leading-tight ${
                   estActif ? "text-accent" : "text-texte-doux"
                 }`}
               >
-                <span className={`grid h-7 w-12 place-items-center rounded-full transition-colors ${estActif ? "bg-accent-doux" : ""}`}>
+                <span className={`grid h-7 w-11 place-items-center rounded-full transition-colors ${estActif ? "bg-accent-doux" : ""}`}>
                   <o.Icone aria-hidden="true" className="size-[18px]" />
                 </span>
                 {o.libelle}
