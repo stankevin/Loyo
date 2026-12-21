@@ -11,21 +11,29 @@ Les règles de `CLAUDE.md` (jetons, badges de statut, 44 px, pas de dégradé) p
 - **Travail du site** : faire créer une agence (et charger l'exemple Kaya Immo).
 - **Travail de l'application** : voir qui n'a pas payé, relancer, noter le paiement.
 
-Le monde visuel vient de là : **le registre des loyers**. Papier réglé, encre bleue, marge rouge, tampon
+Le monde visuel vient de là : **le registre des loyers**. Papier réglé, encre, marge rouge, tampon
 « Payé ». Pas un tableau de bord SaaS.
 
-## Couleurs (5 valeurs de base)
+## Couleurs : les verts (révision du 21 décembre 2026, à la demande du client)
+
+Le client aime les combinaisons de verts. Les verts viennent de son logo (les collines) : la nuit des
+manguiers, la feuille, la pousse. Le registre reste le sujet : papier réglé, encre, marge rouge.
 
 | Nom      | Clair     | Sombre    | Rôle |
 |----------|-----------|-----------|------|
-| Papier   | `#F5F7FA` | `#0E1525` | Fond. Blanc froid de cahier, pas crème. La nuit : encre marine, pas noir teinté. |
-| Encre    | `#14234F` | `#E6ECF7` | Texte. Le bleu-noir du stylo bille. |
-| Bic      | `#1F3A93` | `#93AEFF` | La seule couleur d'action (boutons, liens, onglet actif). |
-| Réglure  | `#CBD7EA` | `#2A3756` | Les lignes du cahier : séparations, bordures. |
+| Papier   | `#F3F7F2` | `#0B1712` | Fond. Papier à peine teinté de vert, pas crème. |
+| Encre    | `#0F2B20` | `#E4F0E8` | Texte. Un vert forêt presque noir. |
+| Feuille  | `#17663F` | `#6FD39D` | La seule couleur d'action (boutons, liens, onglet actif). |
+| Forêt    | `#103B2A` | `#123425` | Les grands aplats : rapport du propriétaire, dernier appel, bandeau de connexion. |
+| Pousse   | `#B9E08A` | `#B9E08A` | Uniquement posée sur la forêt : barres d'avancement et bouton du dernier appel. |
+| Réglure  | `#C9DCCD` | `#24402F` | Les lignes du cahier : séparations, bordures. |
 | Marge    | `#B42318` | `#FF8F84` | Rouge = en retard, et rien d'autre. |
 
-Plus deux couleurs de statut prises au logo et au métier : **collines** `#2E6B30` (payé) et **ocre**
-`#8A5300` (partiel). L'ambre, le vert profond et le crème de la version Banani disparaissent.
+Statuts : **payé** en vert herbe `#2F6E1F` (distinct de la feuille des boutons), **partiel** en ocre
+`#8A5300`. Contrastes mesurés : textes ≥ 5,3:1 en clair et ≥ 6,8:1 en sombre.
+
+Relecture contre le brief : un fond presque noir avec un seul vert acide est un défaut connu. On l'évite :
+le fond reste clair, le vert d'action est profond, et la pousse claire n'apparaît que sur la forêt.
 
 ## Typographie
 

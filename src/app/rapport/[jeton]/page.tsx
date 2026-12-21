@@ -97,7 +97,7 @@ async function Rapport({
         <dd className="chiffres mt-1 text-sm text-profond-doux">sur {formaterMontant(du)} attendus</dd>
         <dd aria-hidden="true" className="mt-4 h-2 overflow-hidden rounded-full bg-sur-profond/15">
           <span
-            className="block h-full rounded-full bg-sur-profond"
+            className="block h-full rounded-full bg-pousse"
             style={{ width: `${du > 0 ? Math.min(100, Math.round((encaisse / du) * 100)) : 0}%` }}
           />
         </dd>

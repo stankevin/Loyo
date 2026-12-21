@@ -1,26 +1,27 @@
 @import "tailwindcss";
 
 /*
- * Loyo · jetons de couleur, direction « Le registre » (docs/direction-design.md).
- * Papier de cahier, encre bleue, marge rouge. Bleu = agir, rouge = en retard, vert = payé, ocre = partiel.
+ * Loyo · jetons de couleur, direction « Le registre », en verts (docs/direction-design.md).
+ * Papier vert pâle, encre forêt, réglure sauge, pousse claire pour les avancées ; marge rouge pour les retards.
  * Contraste mesuré (WCAG), clair et sombre : textes ≥ 4,5:1, bordures de champ ≥ 3:1.
  */
 :root {
-  --fond: #f5f7fa;
+  --fond: #f3f7f2;
   --surface: #ffffff;
-  --surface-2: #ebf0f7;
-  --bordure: #cbd7ea;
-  --bordure-forte: #7487ad;
-  --texte: #14234f;
-  --texte-doux: #4a587a;
-  --accent: #1f3a93;
+  --surface-2: #e6efe7;
+  --bordure: #c9dccd;
+  --bordure-forte: #6e8f7a;
+  --texte: #0f2b20;
+  --texte-doux: #476253;
+  --accent: #17663f;
   --sur-accent: #ffffff;
-  --accent-doux: #e3e9f8;
-  --profond: #14234f;
-  --sur-profond: #f5f7fa;
-  --profond-doux: #b8c4e2;
-  --succes: #2e6b30;
-  --succes-doux: #e4f1e4;
+  --accent-doux: #ddeee2;
+  --profond: #103b2a;
+  --sur-profond: #f3f7f2;
+  --profond-doux: #b7d4c3;
+  --pousse: #b9e08a;
+  --succes: #2f6e1f;
+  --succes-doux: #e6f2d9;
   --alerte: #8a5300;
   --alerte-doux: #fbf0dc;
   --danger: #b42318;
@@ -30,21 +31,22 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --fond: #0e1525;
-    --surface: #131c30;
-    --surface-2: #1a2540;
-    --bordure: #2a3756;
-    --bordure-forte: #62739f;
-    --texte: #e6ecf7;
-    --texte-doux: #a9b6d3;
-    --accent: #93aeff;
-    --sur-accent: #0e1525;
-    --accent-doux: #1c2a55;
-    --profond: #18264a;
-    --sur-profond: #f5f7fa;
-    --profond-doux: #b8c4e2;
-    --succes: #86d08a;
-    --succes-doux: #17301b;
+    --fond: #0b1712;
+    --surface: #11211a;
+    --surface-2: #172c22;
+    --bordure: #24402f;
+    --bordure-forte: #5e8270;
+    --texte: #e4f0e8;
+    --texte-doux: #a6bfb0;
+    --accent: #6fd39d;
+    --sur-accent: #0b1712;
+    --accent-doux: #163a28;
+    --profond: #123425;
+    --sur-profond: #f3f7f2;
+    --profond-doux: #b7d4c3;
+    --pousse: #b9e08a;
+    --succes: #a6db79;
+    --succes-doux: #1b3214;
     --alerte: #f2c26b;
     --alerte-doux: #33260e;
     --danger: #ff8f84;
@@ -75,6 +77,7 @@
   --color-profond: var(--profond);
   --color-sur-profond: var(--sur-profond);
   --color-profond-doux: var(--profond-doux);
+  --color-pousse: var(--pousse);
 
   /* Une seule famille : Libre Franklin, la grotesque des formulaires et des reçus. */
   --font-sans: var(--font-franklin), ui-sans-serif, system-ui, sans-serif;
@@ -121,25 +124,26 @@
 @media print {
   /* À l'impression : toujours le thème clair, fond blanc. */
   :root {
-  --fond: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #ebf0f7;
-  --bordure: #cbd7ea;
-  --bordure-forte: #7487ad;
-  --texte: #14234f;
-  --texte-doux: #4a587a;
-  --accent: #1f3a93;
-  --sur-accent: #ffffff;
-  --accent-doux: #e3e9f8;
-  --profond: #14234f;
-  --sur-profond: #f5f7fa;
-  --profond-doux: #b8c4e2;
-  --succes: #2e6b30;
-  --succes-doux: #e4f1e4;
-  --alerte: #8a5300;
-  --alerte-doux: #fbf0dc;
-  --danger: #b42318;
-  --danger-doux: #fce8e6;
+    --fond: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #e6efe7;
+    --bordure: #c9dccd;
+    --bordure-forte: #6e8f7a;
+    --texte: #0f2b20;
+    --texte-doux: #476253;
+    --accent: #17663f;
+    --sur-accent: #ffffff;
+    --accent-doux: #ddeee2;
+    --profond: #103b2a;
+    --sur-profond: #f3f7f2;
+    --profond-doux: #b7d4c3;
+    --pousse: #b9e08a;
+    --succes: #2f6e1f;
+    --succes-doux: #e6f2d9;
+    --alerte: #8a5300;
+    --alerte-doux: #fbf0dc;
+    --danger: #b42318;
+    --danger-doux: #fce8e6;
     color-scheme: light;
   }
   .pas-a-l-impression {

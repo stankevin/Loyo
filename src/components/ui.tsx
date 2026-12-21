@@ -6,7 +6,7 @@ import type { Statut } from "@/lib/types";
 export const cls = {
   principal:
     "inline-flex min-h-11 items-center justify-center gap-2 rounded bg-accent px-4 text-sm font-semibold text-sur-accent transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60",
-  /** L'action principale d'une page : la même encre bleue, en plus grand. Une seule par écran. */
+  /** L'action principale d'une page : la même couleur d’action, en plus grand. Une seule par écran. */
   cta: "inline-flex min-h-12 items-center justify-center gap-2 rounded bg-accent px-6 text-base font-semibold text-sur-accent transition-opacity hover:opacity-90",
   secondaire:
     "inline-flex min-h-11 items-center justify-center gap-2 rounded border border-bordure-forte bg-surface px-4 text-sm font-semibold text-texte transition-colors hover:bg-surface-2 disabled:opacity-60",

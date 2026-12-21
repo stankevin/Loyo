@@ -248,6 +248,9 @@ function Proprietaire() {
             <p className="text-sm text-profond-doux">Encaissé en décembre</p>
             <p className="chiffres text-3xl font-extrabold">730&nbsp;000&nbsp;F</p>
             <p className="chiffres text-sm text-profond-doux">sur 805&nbsp;000&nbsp;F attendus</p>
+            <span aria-hidden="true" className="mt-3 block h-1.5 overflow-hidden rounded-full bg-sur-profond/15">
+              <span className="block h-full w-[91%] rounded-full bg-pousse" />
+            </span>
           </div>
           <ul className="mt-2 divide-y divide-bordure">
             {RAPPORT.map(([bien, detail, statut]) => (
@@ -356,19 +359,22 @@ function Questions() {
 
 function DernierAppel() {
   return (
-    <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-24">
-      <div className="grid gap-6 border-t-2 border-texte pt-12 sm:pt-16 lg:grid-cols-[15rem_1fr] lg:gap-12">
+    <section className="bg-profond text-sur-profond">
+      <div className="mx-auto grid max-w-6xl gap-6 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[15rem_1fr] lg:gap-12">
         <div aria-hidden="true" className="max-lg:hidden" />
         <div className="max-w-2xl">
           <h2 className="text-4xl leading-[1.05] sm:text-5xl">Essaie avec l&apos;agence d&apos;exemple.</h2>
-          <p className="mt-5 text-lg text-texte-doux">
+          <p className="mt-5 text-lg text-profond-doux">
             Crée ton agence, puis charge Kaya Immo, une agence fictive de Cocody, en un clic. Tu verras ton mois comme
             il sera demain matin. Tu pourras tout supprimer ensuite.
           </p>
-          <Link href="/inscription" className={`${cls.cta} mt-8`}>
+          <Link
+            href="/inscription"
+            className="mt-8 inline-flex min-h-12 items-center justify-center rounded bg-pousse px-6 text-base font-bold text-profond transition-colors hover:bg-sur-profond focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pousse"
+          >
             Créer mon agence
           </Link>
-          <p className="mt-4 text-sm text-texte-doux">
+          <p className="mt-4 text-sm text-profond-doux">
             Gratuit jusqu&apos;à {plans.gratuit.limiteBiens} logements, sans carte bancaire.
           </p>
         </div>
