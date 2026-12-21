@@ -32,7 +32,7 @@ export default function PageRapport({ params, searchParams }: PageProps<"/rappor
 function LienInvalide() {
   return (
     <div className={`${cls.carte} px-6 py-12 text-center`}>
-      <SymboleLoyo className="mx-auto size-8" />
+      <SymboleLoyo className="mx-auto h-10" />
       <h1 className="mt-4 text-lg font-semibold">Lien invalide ou expiré</h1>
       <p className="mx-auto mt-2 max-w-sm text-sm text-texte-doux">
         Demande un nouveau lien à ton agence.
@@ -74,7 +74,7 @@ async function Rapport({
           <h1 className="mt-1.5 text-3xl font-bold">{proprietaire}</h1>
           <p className="mt-1 text-texte-doux first-letter:uppercase">{formaterMois(mois)}</p>
         </div>
-        <SymboleLoyo className="size-10 shrink-0" />
+        <SymboleLoyo className="h-10" />
       </header>
 
       <nav aria-label="Changer de mois" className="mt-5 flex gap-2 pas-a-l-impression">

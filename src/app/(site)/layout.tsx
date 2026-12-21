@@ -9,13 +9,13 @@ export default function MiseEnPageSite({ children }: LayoutProps<"/">) {
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-30 border-b border-bordure/70 bg-fond/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:h-[4.5rem] sm:px-6">
-          <Link href="/" aria-label="Loyo, accueil" className="rounded-lg">
+          <Link href="/" aria-label="Loyo, accueil" className="shrink-0 rounded-lg">
             <Logo ville />
           </Link>
           <nav aria-label="Site" className="flex items-center gap-0.5 sm:gap-2">
             <Link
               href="/tarifs"
-              className="inline-flex min-h-11 items-center rounded-lg px-2.5 text-sm font-medium text-texte-doux transition-colors hover:text-texte sm:px-3"
+              className="hidden min-h-11 sm:inline-flex items-center rounded-lg px-2.5 text-sm font-medium text-texte-doux transition-colors hover:text-texte sm:px-3"
             >
               Tarifs
             </Link>

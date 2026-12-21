@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { EnTete, Squelette, Vide, cls } from "@/components/ui";
+import { EnTete, Initiales, Squelette, Vide, cls } from "@/components/ui";
 import { exigerUtilisateur } from "@/lib/auth";
 import { lireProfil } from "@/lib/donnees";
 import { formaterTelephone } from "@/lib/format";
@@ -60,12 +60,15 @@ async function ListeProprietaires() {
             return (
               <li key={p.id} className={`${cls.carte} p-4 sm:p-5`}>
                 <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="font-medium">{p.nom_complet}</p>
+                  <div className="flex min-w-0 items-center gap-3">
+                    <Initiales nom={p.nom_complet} teinte="bg-alerte-doux text-alerte" />
+                    <div className="min-w-0">
+                    <p className="font-semibold">{p.nom_complet}</p>
                     <p className="text-sm text-texte-doux">
                       {p.pays} · {n} bien{n > 1 ? "s" : ""}
                       {p.telephone ? <> · <span className="chiffres">{formaterTelephone(p.telephone)}</span></> : null}
                     </p>
+                    </div>
                   </div>
                   <Link href={`/tableau-de-bord/proprietaires/${p.id}/modifier`} className={cls.secondaire}>
                     Modifier

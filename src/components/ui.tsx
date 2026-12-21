@@ -100,3 +100,14 @@ export function Vide({ titre, texte, actions }: { titre: string; texte: string; 
     </div>
   );
 }
+
+/** Pastille ronde avec les initiales d'une personne (décorative : le nom est écrit à côté). */
+export function Initiales({ nom, teinte = "bg-accent-doux text-accent" }: { nom: string | null | undefined; teinte?: string }) {
+  const mots = (nom ?? "").trim().split(/\s+/).filter(Boolean);
+  const texte = ((mots[0]?.[0] ?? "") + (mots[1]?.[0] ?? "")).toUpperCase() || "?";
+  return (
+    <span aria-hidden="true" className={`grid size-10 shrink-0 place-items-center rounded-full text-xs font-bold ${teinte}`}>
+      {texte}
+    </span>
+  );
+}

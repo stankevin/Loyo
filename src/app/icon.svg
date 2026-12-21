@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-  <style>.f{fill:#0b5d45}.l{fill:#fff}@media (prefers-color-scheme:dark){.f{fill:#4cc495}.l{fill:#062218}}</style>
-  <rect class="f" width="40" height="40" rx="11"/>
-  <g class="l" transform="translate(5 5) scale(0.94)">
-    <path d="M8 4h3a2 2 0 0 1 2 2v15h11a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/>
-    <path d="M21 6.9a3.6 3.6 0 0 1 1.4 6.92V16.3a1.4 1.4 0 0 1-2.8 0v-2.48A3.6 3.6 0 0 1 21 6.9Z"/>
-  </g>
-</svg>

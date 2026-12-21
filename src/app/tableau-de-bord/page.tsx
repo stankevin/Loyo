@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, ChevronLeft, ChevronRight, CircleAlert, House, TrendingUp, Wallet } from "lucide-react";
 import { Suspense, type ReactNode } from "react";
-import { BadgeStatut, EnTete, Squelette, cls } from "@/components/ui";
+import { BadgeStatut, EnTete, Initiales, Squelette, cls } from "@/components/ui";
 import { exigerUtilisateur } from "@/lib/auth";
 import { lireEcheancesDuMois, lireProfil, trierParUrgence } from "@/lib/donnees";
 import { aujourdhui, cleMois, decalerMois, lireMois, moisCourant } from "@/lib/dates";
@@ -198,19 +198,14 @@ async function CeMois({ searchParams }: { searchParams: PageProps<"/tableau-de-b
             return (
               <li key={l.id} className="px-4 py-4 sm:px-5">
                 <div className="flex items-start gap-3">
-                  <span
-                    aria-hidden="true"
-                    className={`grid size-10 shrink-0 place-items-center rounded-full text-xs font-bold ${TEINTES[l.statut ?? "a_venir"] ?? TEINTES.a_venir}`}
-                  >
-                    {initiales(l.locataire_nom)}
-                  </span>
+                  <Initiales nom={l.locataire_nom} teinte={TEINTES[l.statut ?? "a_venir"] ?? TEINTES.a_venir} />
                   <div className="flex min-w-0 flex-1 flex-wrap items-start justify-between gap-x-4 gap-y-2">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="font-semibold">{l.locataire_nom}</p>
                       <BadgeStatut statut={l.statut} />
                     </div>
-                    <p className="mt-0.5 truncate text-sm text-texte-doux">
+                    <p className="mt-0.5 line-clamp-2 text-sm text-texte-doux">
                       <Link href={`/tableau-de-bord/biens/${l.bien_id}`} className="hover:underline">
                         {l.bien_nom}
                       </Link>{" "}
@@ -251,10 +246,6 @@ const TEINTES: Record<string, string> = {
   a_venir: "bg-surface-2 text-texte-doux",
 };
 
-function initiales(nom: string | null | undefined) {
-  const mots = (nom ?? "").trim().split(/\s+/).filter(Boolean);
-  return ((mots[0]?.[0] ?? "") + (mots[1]?.[0] ?? "")).toUpperCase() || "?";
-}
 
 function Chiffre({
   icone,

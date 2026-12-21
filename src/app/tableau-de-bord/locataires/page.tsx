@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { EnTete, Squelette, Vide, cls } from "@/components/ui";
+import { EnTete, Initiales, Squelette, Vide, cls } from "@/components/ui";
 import { exigerUtilisateur } from "@/lib/auth";
 import { formaterTelephone } from "@/lib/format";
 
@@ -52,9 +52,11 @@ async function ListeLocataires() {
           {liste.map((l) => {
             const bienId = bienDe.get(l.id);
             return (
-              <li key={l.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
-                <div className="min-w-0">
-                  <p className="font-medium">{l.nom_complet}</p>
+              <li key={l.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-5">
+                <div className="flex min-w-0 items-center gap-3">
+                  <Initiales nom={l.nom_complet} />
+                  <div className="min-w-0">
+                  <p className="font-semibold">{l.nom_complet}</p>
                   <p className="text-sm text-texte-doux">
                     <span className="chiffres">{formaterTelephone(l.telephone)}</span>
                     {" · "}
@@ -66,6 +68,7 @@ async function ListeLocataires() {
                       "sans bail en cours"
                     )}
                   </p>
+                  </div>
                 </div>
                 <Link href={`/tableau-de-bord/locataires/${l.id}/modifier`} className={cls.secondaire}>
                   Modifier
