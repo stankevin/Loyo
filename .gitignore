@@ -48,7 +48,8 @@ next-env.d.ts
 Master-Prompt-Loyo.txt
 
 # réglages locaux de Claude
-.claude/
+.claude/*
+!.claude/skills/
 
 # maquettes Banani (fichiers de travail)
 LoyoLanding*.jpeg

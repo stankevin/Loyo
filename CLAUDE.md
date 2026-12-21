@@ -17,6 +17,7 @@ Loyo : le suivi des loyers pour les agences immobilières (Abidjan d'abord). Nex
 - Lire la doc fournie dans `node_modules/next/dist/docs/` avant d'utiliser une API qu'on ne connaît pas.
 
 ## Design
+- Pour toute interface, lis et applique .claude/skills/frontend-design/SKILL.md.
 - Jetons de couleur uniquement (`bg-fond`, `text-texte`, `bg-accent`, `text-succes`, `bg-alerte-doux`…), définis dans `src/app/globals.css` (clair et sombre). Aucune couleur Tailwind brute (`bg-blue-500`), aucun dégradé.
 - Montants : toujours `formaterMontant()` (src/lib/format.ts) et la classe `chiffres` (chiffres tabulaires).
 - Un statut = un badge avec du texte, jamais une couleur seule.
