@@ -9,6 +9,10 @@ import { plans } from "@/config/site";
 import photoLagune from "@/assets/photos/abidjan-lagune.webp";
 
 // Direction « Le registre » : voir docs/direction-design.md.
+/** Le bouton clair posé sur le vert forêt (ouverture et dernier appel). */
+const boutonPousse =
+  "inline-flex min-h-12 items-center justify-center rounded bg-pousse px-6 text-base font-bold text-profond transition-colors hover:bg-sur-profond focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pousse";
+
 export default function Accueil() {
   return (
     <main className="overflow-x-clip">
@@ -22,7 +26,7 @@ export default function Accueil() {
       <Section id="abidjan" titre="Fait pour Abidjan">
         <Abidjan />
       </Section>
-      <Section id="bailleurs" titre="Le rapport du propriétaire">
+      <Section id="bailleurs" titre="Le rapport du propriétaire" teinte>
         <Proprietaire />
       </Section>
       <Section id="securite" titre="Sécurité">
@@ -52,37 +56,61 @@ export default function Accueil() {
 
 function Ouverture() {
   return (
-    <section className="mx-auto grid max-w-6xl items-start gap-10 px-4 pb-16 pt-10 sm:px-6 sm:pt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:pb-24 lg:pt-20">
+    <section className="bg-profond text-sur-profond">
+      <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 pb-16 pt-10 sm:px-6 sm:pt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:pb-24 lg:pt-20">
       <div className="lg:pt-4">
         <h1 className="text-[2.6rem] leading-[1.04] sm:text-6xl">Chaque matin, tu sais qui n&apos;a pas payé son loyer.</h1>
-        <p className="mt-6 max-w-[34rem] text-lg text-texte-doux sm:text-xl sm:leading-relaxed">
+        <p className="mt-6 max-w-[34rem] text-lg text-profond-doux sm:text-xl sm:leading-relaxed">
           Loyo tient le registre des loyers de ton agence. Les retards en haut, la relance WhatsApp déjà écrite, le
           paiement noté le jour même.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <Link href="/inscription" className={cls.cta}>
+          <Link href="/inscription" className={boutonPousse}>
             Créer mon agence
           </Link>
-          <Link href="/tarifs" className={`${cls.lien} inline-flex min-h-11 items-center`}>
+          <Link
+            href="/tarifs"
+            className="inline-flex min-h-11 items-center font-semibold text-sur-profond underline decoration-pousse decoration-2 underline-offset-4 hover:text-pousse"
+          >
             Voir les tarifs
           </Link>
         </div>
-        <p className="mt-4 text-sm text-texte-doux">
+        <p className="mt-4 text-sm text-profond-doux">
           Gratuit jusqu&apos;à {plans.gratuit.limiteBiens} logements, sans carte bancaire. Pour les agences qui gèrent
           30 à 200 logements.
         </p>
       </div>
       <PageRegistre />
+      </div>
     </section>
   );
 }
 
 /* ─── Cadre commun : le titre dans la colonne de gauche, comme un registre ─ */
 
-function Section({ id, titre, children }: { id: string; titre: string; children: ReactNode }) {
+function Section({
+  id,
+  titre,
+  teinte = false,
+  children,
+}: {
+  id: string;
+  titre: string;
+  /** Fond vert pâle sur toute la largeur, pour une section à faire ressortir. */
+  teinte?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <section id={id} aria-labelledby={`titre-${id}`} className="mx-auto max-w-6xl scroll-mt-32 px-4 sm:px-6 lg:scroll-mt-20">
-      <div className="grid gap-6 border-t-2 border-texte py-12 sm:py-16 lg:grid-cols-[15rem_1fr] lg:gap-12">
+    <section
+      id={id}
+      aria-labelledby={`titre-${id}`}
+      className={`scroll-mt-32 lg:scroll-mt-20 ${teinte ? "bg-accent-doux" : ""}`}
+    >
+      <div
+        className={`mx-auto grid max-w-6xl gap-6 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[15rem_1fr] lg:gap-12 ${
+          teinte ? "" : "border-t-2 border-accent"
+        }`}
+      >
         <h2 id={`titre-${id}`} className="text-[1.75rem] leading-tight sm:text-3xl">
           {titre}
         </h2>
@@ -370,7 +398,7 @@ function DernierAppel() {
           </p>
           <Link
             href="/inscription"
-            className="mt-8 inline-flex min-h-12 items-center justify-center rounded bg-pousse px-6 text-base font-bold text-profond transition-colors hover:bg-sur-profond focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pousse"
+            className={`${boutonPousse} mt-8`}
           >
             Créer mon agence
           </Link>

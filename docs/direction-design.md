@@ -32,6 +32,10 @@ manguiers, la feuille, la pousse. Le registre reste le sujet : papier réglé, e
 Statuts : **payé** en vert herbe `#2F6E1F` (distinct de la feuille des boutons), **partiel** en ocre
 `#8A5300`. Contrastes mesurés : textes ≥ 5,3:1 en clair et ≥ 6,8:1 en sombre.
 
+Accueil (demande du client : « un vert plus présent ») : l'ouverture est un bandeau vert forêt avec la page
+du registre posée dessus comme une feuille blanche ; les règles de section sont en vert feuille ; le rapport
+du propriétaire est sur un fond vert pâle ; le dernier appel reprend le vert forêt.
+
 Relecture contre le brief : un fond presque noir avec un seul vert acide est un défaut connu. On l'évite :
 le fond reste clair, le vert d'action est profond, et la pousse claire n'apparaît que sur la forêt.
 

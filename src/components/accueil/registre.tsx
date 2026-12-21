@@ -30,7 +30,7 @@ const LIGNES: Ligne[] = [
 
 export function PageRegistre() {
   return (
-    <figure className="relative overflow-hidden rounded-lg border border-bordure bg-surface">
+    <figure className="relative overflow-hidden rounded-lg border border-bordure bg-surface text-texte">
       {/* La marge rouge du cahier. */}
       <span aria-hidden="true" className="absolute inset-y-0 left-12 w-0.5 bg-danger/80 sm:left-14" />
       <table className="w-full border-collapse text-left">
