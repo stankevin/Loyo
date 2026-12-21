@@ -6,6 +6,7 @@ import { MessageRelance, PageRegistre } from "@/components/accueil/registre";
 import { TableauTarifs } from "@/components/tarifs";
 import { BadgeStatut, cls } from "@/components/ui";
 import { plans } from "@/config/site";
+import { formaterMontant } from "@/lib/format";
 import photoLagune from "@/assets/photos/abidjan-lagune.webp";
 
 // Direction « Le registre » : voir docs/direction-design.md.
@@ -25,6 +26,9 @@ export default function Accueil() {
       </Section>
       <Section id="abidjan" titre="Fait pour Abidjan">
         <Abidjan />
+      </Section>
+      <Section id="annonces" titre="Tes logements libres, en annonces">
+        <AnnoncesAccueil />
       </Section>
       <Section id="bailleurs" titre="Le rapport du propriétaire" teinte>
         <Proprietaire />
@@ -104,7 +108,7 @@ function Section({
     <section
       id={id}
       aria-labelledby={`titre-${id}`}
-      className={`scroll-mt-32 lg:scroll-mt-20 ${teinte ? "bg-accent-doux" : ""}`}
+      className={`scroll-mt-32 lg:scroll-mt-0 ${teinte ? "bg-accent-doux" : ""}`}
     >
       <div
         className={`mx-auto grid max-w-6xl gap-6 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[15rem_1fr] lg:gap-12 ${
@@ -253,6 +257,77 @@ const RAPPORT: [string, string, string][] = [
   ["Appartement A3", "Riviera, 180\u00a0000\u00a0F", "payee"],
   ["Appartement B1", "Riviera, reste 75\u00a0000\u00a0F", "partielle"],
 ];
+
+/* ─── Annonces : la page publique des logements libres ──────────────────── */
+
+const POINTS_ANNONCES: [string, string][] = [
+  ["Une page à ton nom", "Tous tes logements libres, avec photos, loyer, caution et avance. Tu partages un seul lien."],
+  ["Les intéressés t'écrivent sur WhatsApp", "Le message cite déjà le logement et son loyer : tu sais de quoi on te parle."],
+  ["Rien de privé n'est montré", "Ni le nom interne du bien, ni l'adresse, ni le propriétaire. Un logement loué disparaît de lui-même."],
+];
+
+function AnnoncesAccueil() {
+  const loyer = 180_000;
+  return (
+    <div className="grid items-start gap-10 xl:grid-cols-[1fr_21rem]">
+      <div>
+        <p className="max-w-xl text-lg text-texte-doux">
+          Un logement se libère ? Tu remplis le loyer, les pièces et les équipements, tu ajoutes les photos depuis ton
+          téléphone, et tu publies. Ton lien se partage sur WhatsApp, Facebook ou en statut.
+        </p>
+        <dl className="mt-6 max-w-xl border-t border-bordure">
+          {POINTS_ANNONCES.map(([terme, definition]) => (
+            <div key={terme} className="border-b border-bordure py-4">
+              <dt className="font-bold">{terme}</dt>
+              <dd className="mt-1 text-texte-doux">{definition}</dd>
+            </div>
+          ))}
+        </dl>
+        <Link href="/inscription" className={`${cls.principal} mt-6`}>
+          Publier mes logements libres
+        </Link>
+      </div>
+
+      <figure>
+        <div className="overflow-hidden rounded-lg border border-bordure bg-surface">
+          <div className="bg-profond px-4 py-4 text-sur-profond">
+            <p className="text-sm text-profond-doux">Kaya Immo</p>
+            <p className="text-xl font-extrabold">3 logements à louer</p>
+          </div>
+          <div className="p-4">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <p className="text-lg font-extrabold">Appartement, Riviera</p>
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-[3px] bg-succes-doux px-2 py-0.5 text-xs font-semibold text-succes ring-1 ring-current/25 ring-inset">
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
+                Libre maintenant
+              </span>
+            </div>
+            <p className="mt-0.5">
+              <span className="chiffres text-2xl font-extrabold">{formaterMontant(loyer)}</span>
+              <span className="text-sm text-texte-doux"> par mois</span>
+            </p>
+            <dl className="mt-3 divide-y divide-bordure border-y border-bordure text-sm">
+              <div className="flex justify-between gap-3 py-2">
+                <dt className="text-texte-doux">Pièces</dt>
+                <dd>2 chambres, 1 douche</dd>
+              </div>
+              <div className="flex justify-between gap-3 py-2">
+                <dt className="text-texte-doux">À l&apos;entrée</dt>
+                <dd className="chiffres font-bold">{formaterMontant(loyer * 3)}</dd>
+              </div>
+            </dl>
+            <p className="mt-3 rounded bg-accent px-3 py-2.5 text-center text-sm font-semibold text-sur-accent">
+              Demander une visite
+            </p>
+          </div>
+        </div>
+        <figcaption className="mt-2 text-sm text-texte-doux">
+          Ce que voit un futur locataire, avec des données d&apos;exemple.
+        </figcaption>
+      </figure>
+    </div>
+  );
+}
 
 function Proprietaire() {
   return (

@@ -1,52 +1,50 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
+import { MenuLateral, MenuOnglets } from "@/components/menu-site";
 import { cls } from "@/components/ui";
 import { site } from "@/config/site";
 
-const ONGLETS = [
-  ["/#produit", "Produit"],
-  ["/#bailleurs", "Bailleurs"],
-  ["/#securite", "Sécurité"],
-  ["/tarifs", "Tarifs"],
-] as const;
-
-const lienEntete =
-  "inline-flex min-h-11 items-center rounded px-2.5 text-sm font-semibold text-texte-doux transition-colors hover:text-texte sm:px-3";
-
 export default function MiseEnPageSite({ children }: LayoutProps<"/">) {
   return (
-    <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-30 border-b border-bordure/70 bg-fond/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:h-[4.5rem] sm:px-6">
+    <div className="min-h-dvh lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
+      {/* Ordinateur : menu vertical fixe à gauche. */}
+      <aside className="sticky top-0 hidden h-dvh flex-col border-r border-bordure bg-surface px-3 py-5 lg:flex">
+        <Link href="/" aria-label="Loyo, accueil" className="mb-6 inline-flex px-3">
+          <Logo />
+        </Link>
+        <MenuLateral />
+        <div className="mt-auto space-y-2 border-t border-bordure px-1 pt-4">
+          <Link href="/inscription" className={`${cls.principal} w-full`}>
+            Créer mon agence
+          </Link>
+          <Link href="/connexion" className={`${cls.secondaire} w-full`}>
+            Connexion
+          </Link>
+        </div>
+      </aside>
+
+      <div className="flex min-h-dvh min-w-0 flex-col">
+      {/* Téléphone et tablette : logo, connexion, puis les onglets sur une ligne. */}
+      <header className="sticky top-0 z-30 border-b border-bordure/70 bg-fond/95 backdrop-blur-md lg:hidden">
+        <div className="flex h-16 items-center justify-between gap-3 px-4 sm:px-6">
           <Link href="/" aria-label="Loyo, accueil" className="shrink-0 rounded-lg">
             <Logo />
           </Link>
-          <nav aria-label="Site" className="flex items-center gap-0.5 lg:gap-1">
-            {ONGLETS.map(([href, libelle]) => (
-              <Link key={href} href={href} className={`${lienEntete} max-lg:hidden`}>
-                {libelle}
-              </Link>
-            ))}
-            <Link href="/connexion" className={lienEntete}>
+          <div className="flex items-center gap-1">
+            <Link
+              href="/connexion"
+              className="inline-flex min-h-11 items-center rounded px-3 text-sm font-semibold text-texte-doux hover:text-texte"
+            >
               Connexion
             </Link>
-            <Link href="/inscription" className={`${cls.principal} ml-1 max-sm:hidden`}>
+            <Link href="/inscription" className={`${cls.principal} max-sm:hidden`}>
               Créer mon agence
             </Link>
-          </nav>
+          </div>
         </div>
-        {/* Téléphone et tablette : les mêmes onglets sur une seconde ligne, qui défile si besoin. */}
-        <nav aria-label="Sections" className="overflow-x-auto border-t border-bordure/70 lg:hidden">
-          <ul className="mx-auto flex max-w-6xl gap-1 px-2 sm:px-4">
-            {ONGLETS.map(([href, libelle]) => (
-              <li key={href}>
-                <Link href={href} className={`${lienEntete} whitespace-nowrap`}>
-                  {libelle}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="border-t border-bordure/70">
+          <MenuOnglets />
+        </div>
       </header>
 
       <div className="flex-1">{children}</div>
@@ -59,6 +57,7 @@ export default function MiseEnPageSite({ children }: LayoutProps<"/">) {
             <p className="mt-1 text-sm text-texte-doux">Fait pour les agences d&apos;Abidjan.</p>
           </div>
           <ColonnePied titre="Produit">
+            <LienPied href="/#annonces">Annonces</LienPied>
             <LienPied href="/tarifs">Tarifs</LienPied>
             <LienPied href="/inscription">Créer un compte</LienPied>
             <LienPied href="/connexion">Connexion</LienPied>
@@ -93,6 +92,7 @@ export default function MiseEnPageSite({ children }: LayoutProps<"/">) {
           </div>
         </div>
       </footer>
+      </div>
     </div>
   );
 }
