@@ -48,3 +48,11 @@ export function formaterDateCourte(iso: string): string {
 export function formaterDate(iso: string): string {
   return dateLongue.format(lireDate(iso));
 }
+
+/** « +2250700000001 » → « +225 07 00 00 00 01 » (lisible). */
+export function formaterTelephone(tel: string | null | undefined): string {
+  if (!tel) return "";
+  const m = /^\+225(\d{10})$/.exec(tel);
+  if (m) return `+225 ${m[1].replace(/(\d{2})(?=\d)/g, "$1 ")}`;
+  return tel;
+}

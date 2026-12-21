@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
+/*
+ * Loyo · jetons de couleur
+ * Un seul accent (bleu pétrole) et des neutres chauds.
+ * Contraste mesuré (WCAG) pour chaque paire texte / fond, clair et sombre :
+ * toutes ≥ 4,5:1 (AA). Plus faible : danger sur danger-doux, 5,79:1 (clair).
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --fond: #faf8f4;
+  --surface: #ffffff;
+  --surface-2: #f2efe9;
+  --bordure: #e2ddd4;
+  --bordure-forte: #c9c2b6;
+  --texte: #1c1a17;
+  --texte-doux: #5c574e;
+  --accent: #0e5a6b;
+  --sur-accent: #ffffff;
+  --accent-doux: #e1eef0;
+  --succes: #1d6638;
+  --succes-doux: #e3f1e7;
+  --alerte: #7f5300;
+  --alerte-doux: #faefd6;
+  --danger: #a3301d;
+  --danger-doux: #fae5e0;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --fond: #14130f;
+    --surface: #1c1a16;
+    --surface-2: #26241f;
+    --bordure: #34312b;
+    --bordure-forte: #4a463e;
+    --texte: #f2efe8;
+    --texte-doux: #aba59a;
+    --accent: #5bbccf;
+    --sur-accent: #0a1d22;
+    --accent-doux: #14353c;
+    --succes: #74c892;
+    --succes-doux: #17321f;
+    --alerte: #e6b35e;
+    --alerte-doux: #3a2b10;
+    --danger: #f2917f;
+    --danger-doux: #3f1c16;
+    color-scheme: dark;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  /* On retire la palette Tailwind par défaut : seules nos couleurs existent. */
+  --color-*: initial;
+  --color-fond: var(--fond);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-bordure: var(--bordure);
+  --color-bordure-forte: var(--bordure-forte);
+  --color-texte: var(--texte);
+  --color-texte-doux: var(--texte-doux);
+  --color-accent: var(--accent);
+  --color-sur-accent: var(--sur-accent);
+  --color-accent-doux: var(--accent-doux);
+  --color-succes: var(--succes);
+  --color-succes-doux: var(--succes-doux);
+  --color-alerte: var(--alerte);
+  --color-alerte-doux: var(--alerte-doux);
+  --color-danger: var(--danger);
+  --color-danger-doux: var(--danger-doux);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--fond);
+    color: var(--texte);
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--accent-doux);
+  }
+}
+
+/* Chiffres tabulaires : tous les montants s'alignent en colonne. */
+@utility chiffres {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+@media print {
+  /* À l'impression : toujours le thème clair, fond blanc. */
+  :root {
+    --fond: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f2efe9;
+    --bordure: #e2ddd4;
+    --texte: #1c1a17;
+    --texte-doux: #5c574e;
+    --accent: #0e5a6b;
+    --succes: #1d6638;
+    --succes-doux: #e3f1e7;
+    --alerte: #7f5300;
+    --alerte-doux: #faefd6;
+    --danger: #a3301d;
+    --danger-doux: #fae5e0;
+    color-scheme: light;
+  }
+  .pas-a-l-impression {
+    display: none !important;
+  }
 }
