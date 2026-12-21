@@ -29,7 +29,7 @@ export default function Confidentialite() {
       </p>
       <h2>Tes droits</h2>
       <p>
-        Tu peux demander l&apos;accès, la correction ou la suppression de tes données en écrivant à {site.contact}.
+        Tu peux demander l&apos;accès, la correction ou la suppression de tes données en nous écrivant sur WhatsApp au {site.contact}.
         Responsable du traitement : [À COMPLÉTER].
       </p>
     </PageLegale>

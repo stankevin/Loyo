@@ -6,7 +6,10 @@ export const site = {
     "Pour les agences qui gèrent 30 à 200 logements : Loyo montre chaque matin qui n'a pas payé, relance en un clic sur WhatsApp et envoie le rapport au propriétaire.",
   pays: "Côte d'Ivoire",
   devise: "FCFA",
-  contact: "[À COMPLÉTER]",
+  /** Numéro de contact (WhatsApp et appels), affiché tel quel. */
+  contact: "+226\u00a077\u00a071\u00a094\u00a012",
+  /** Le même numéro, au format des liens WhatsApp (chiffres seuls). */
+  contactWhatsApp: "https://wa.me/22677719412",
   adresse: "[À COMPLÉTER]",
 } as const;
 

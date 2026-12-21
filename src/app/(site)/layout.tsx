@@ -71,8 +71,16 @@ export default function MiseEnPageSite({ children }: LayoutProps<"/">) {
             <LienPied href="/conditions">Conditions d&apos;utilisation</LienPied>
           </ColonnePied>
           <ColonnePied titre="Contact">
-            <li className="flex min-h-9 items-center text-sm text-texte-doux">
-              {site.contact}
+            <li>
+              <a
+                href={site.contactWhatsApp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="chiffres inline-flex min-h-11 items-center text-sm text-texte-doux transition-colors hover:text-texte"
+              >
+                WhatsApp {site.contact}
+                <span className="sr-only"> (nouvelle fenêtre)</span>
+              </a>
             </li>
           </ColonnePied>
         </div>

@@ -47,7 +47,7 @@ export default function PageTarifs() {
             préfère te le dire maintenant.
           </p>
           <p className="mt-3 text-texte-doux">
-            Le passage au plan Agence se fait pour l&apos;instant avec nous directement : {site.contact}.
+            Le passage au plan Agence se fait pour l&apos;instant avec nous directement, sur WhatsApp au {site.contact}.
           </p>
         </div>
       </section>
