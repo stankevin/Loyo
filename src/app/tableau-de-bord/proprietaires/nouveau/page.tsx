@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { BoutonEnvoi, Formulaire } from "@/components/formulaire";
+import { Garde } from "@/components/garde";
 import { EnTete, cls } from "@/components/ui";
 import { ajouterProprietaire } from "../../actions";
 import { ChampsProprietaire } from "../champs-proprietaire";
@@ -10,7 +11,7 @@ export const metadata: Metadata = { title: "Ajouter un propriétaire" };
 
 export default function PageNouveauProprietaire({ searchParams }: PageProps<"/tableau-de-bord/proprietaires/nouveau">) {
   return (
-    <>
+    <Garde>
       <EnTete titre="Ajouter un propriétaire" />
       <div className={`${cls.carte} max-w-xl p-5`}>
         <Formulaire action={ajouterProprietaire}>
@@ -26,7 +27,7 @@ export default function PageNouveauProprietaire({ searchParams }: PageProps<"/ta
           </div>
         </Formulaire>
       </div>
-    </>
+    </Garde>
   );
 }
 

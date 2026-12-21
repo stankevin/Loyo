@@ -347,8 +347,8 @@ export async function terminerBail(_etat: Etat, donnees: FormData): Promise<Etat
 // ─── L'exemple Kaya Immo ────────────────────────────────────────────
 // Données inventées, créées pour l'agence connectée uniquement.
 export async function chargerExempleKaya(_etat: Etat, _donnees: FormData): Promise<Etat> {
-  void _donnees;
   const { supabase } = await exigerUtilisateur();
+  void _donnees;
   try {
     const { count } = await supabase.from("biens").select("id", { count: "exact", head: true });
     if ((count ?? 0) > 0) return { erreur: "L'exemple ne se charge que dans une agence vide." };

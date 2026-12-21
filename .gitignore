@@ -46,3 +46,6 @@ next-env.d.ts
 # documents de cours privés (ne pas publier)
 *.pdf
 Master-Prompt-Loyo.txt
+
+# réglages locaux de Claude
+.claude/

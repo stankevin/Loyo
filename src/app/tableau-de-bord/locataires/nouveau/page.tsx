@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BoutonEnvoi, Formulaire } from "@/components/formulaire";
+import { Garde } from "@/components/garde";
 import { Champ, EnTete, cls } from "@/components/ui";
 import { ajouterLocataire } from "../../actions";
 
@@ -8,7 +9,7 @@ export const metadata: Metadata = { title: "Ajouter un locataire" };
 
 export default function PageNouveauLocataire() {
   return (
-    <>
+    <Garde>
       <EnTete titre="Ajouter un locataire" />
       <div className={`${cls.carte} max-w-xl p-5`}>
         <Formulaire action={ajouterLocataire}>
@@ -26,6 +27,6 @@ export default function PageNouveauLocataire() {
           </div>
         </Formulaire>
       </div>
-    </>
+    </Garde>
   );
 }

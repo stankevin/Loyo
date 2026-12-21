@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { SymboleLoyo } from "@/components/logo";
 import { BadgeStatut, cls } from "@/components/ui";
@@ -46,6 +47,8 @@ async function Rapport({
   params: PageProps<"/rapport/[jeton]">["params"];
   searchParams: PageProps<"/rapport/[jeton]">["searchParams"];
 }) {
+  // Rendu à chaque visite : les loyers et la date du jour changent.
+  await connection();
   const [{ jeton }, sp] = await Promise.all([params, searchParams]);
   if (!supabaseConfigure() || !/^[0-9a-f]{32,128}$/i.test(jeton)) return <LienInvalide />;
 
