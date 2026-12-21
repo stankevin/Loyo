@@ -283,9 +283,14 @@ function AnnoncesAccueil() {
             </div>
           ))}
         </dl>
-        <Link href="/inscription" className={`${cls.principal} mt-6`}>
-          Publier mes logements libres
-        </Link>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Link href="/inscription" className={cls.principal}>
+            Publier mes logements libres
+          </Link>
+          <Link href="/annonces" className={`${cls.lien} inline-flex min-h-11 items-center`}>
+            Voir les logements à louer
+          </Link>
+        </div>
       </div>
 
       <figure>

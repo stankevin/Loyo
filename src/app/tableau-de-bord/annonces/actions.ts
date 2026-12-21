@@ -25,6 +25,7 @@ import {
 function rafraichir() {
   revalidatePath("/tableau-de-bord", "layout");
   revalidatePath("/annonces/[page]", "page");
+  revalidatePath("/annonces");
 }
 
 function versEtat(e: unknown): Etat {

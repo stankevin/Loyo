@@ -57,7 +57,7 @@ export default function MiseEnPageSite({ children }: LayoutProps<"/">) {
             <p className="mt-1 text-sm text-texte-doux">Fait pour les agences d&apos;Abidjan.</p>
           </div>
           <ColonnePied titre="Produit">
-            <LienPied href="/#annonces">Annonces</LienPied>
+            <LienPied href="/annonces">Logements à louer</LienPied>
             <LienPied href="/tarifs">Tarifs</LienPied>
             <LienPied href="/inscription">Créer un compte</LienPied>
             <LienPied href="/connexion">Connexion</LienPied>

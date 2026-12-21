@@ -414,6 +414,32 @@ export type Database = {
           ville: string | null
         }[]
       }
+      annonces_toutes_agences: {
+        Args: { p_quartier?: string | null; p_type?: string | null; p_loyer_max?: number | null };
+        Returns: {
+          agence_nom: string;
+          agence_telephone: string | null;
+          agence_page: string;
+          annonce_id: string;
+          avance_mois: number;
+          caution_mois: number;
+          chambres: number;
+          description: string | null;
+          disponible_le: string | null;
+          douches: number;
+          equipements: string[];
+          loyer: number;
+          modifiee_le: string;
+          photos: string[];
+          quartier: string;
+          type: string;
+          ville: string;
+        }[];
+      };
+      quartiers_annonces: {
+        Args: Record<PropertyKey, never>;
+        Returns: { quartier: string; nombre: number }[];
+      };
       assurer_page_annonces: {
         Args: Record<PropertyKey, never>
         Returns: string

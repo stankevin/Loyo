@@ -9,7 +9,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 const ONGLETS = [
   { cle: "haut", href: "/", libelle: "Accueil", Icone: House },
   { cle: "produit", href: "/#produit", libelle: "Produit", Icone: LayoutList },
-  { cle: "annonces", href: "/#annonces", libelle: "Annonces", Icone: Megaphone },
+  { cle: "annonces", href: "/annonces", libelle: "Annonces", Icone: Megaphone },
   { cle: "bailleurs", href: "/#bailleurs", libelle: "Bailleurs", Icone: KeyRound },
   { cle: "securite", href: "/#securite", libelle: "Sécurité", Icone: ShieldCheck },
   { cle: "tarifs", href: "/tarifs", libelle: "Tarifs", Icone: Tag },
@@ -17,7 +17,7 @@ const ONGLETS = [
 ] as const;
 
 type Cle = (typeof ONGLETS)[number]["cle"];
-const SECTIONS: Cle[] = ["produit", "annonces", "bailleurs", "securite", "questions"];
+const SECTIONS: Cle[] = ["produit", "bailleurs", "securite", "questions"];
 
 /** Sur l'accueil, l'onglet actif suit la section lue ; ailleurs, il suit l'adresse. */
 function useOngletActif(): Cle | null {
@@ -46,6 +46,7 @@ function useOngletActif(): Cle | null {
 
   if (chemin === "/") return section;
   if (chemin === "/tarifs") return "tarifs";
+  if (chemin === "/annonces") return "annonces";
   return null;
 }
 
@@ -72,7 +73,7 @@ function Onglets({ disposition }: { disposition: "verticale" | "horizontale" }) 
           <li key={o.cle}>
             <Link
               href={o.href}
-              aria-current={estActif ? (o.cle === "tarifs" || o.cle === "haut" ? "page" : "location") : undefined}
+              aria-current={estActif ? (o.cle === "tarifs" || o.cle === "haut" || o.cle === "annonces" ? "page" : "location") : undefined}
               className={`flex min-h-11 items-center gap-3 whitespace-nowrap rounded px-3 text-sm font-semibold transition-colors ${
                 verticale ? "" : "gap-2"
               } ${estActif ? "bg-accent-doux text-texte" : "text-texte-doux hover:bg-surface-2 hover:text-texte"}`}
