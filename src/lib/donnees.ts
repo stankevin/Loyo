@@ -6,12 +6,12 @@ export type Client = Awaited<ReturnType<typeof creerClientServeur>>;
 
 /** Le profil de l'agence connectée (nom, plan). */
 export async function lireProfil(supabase: Client, userId: string) {
-  const { data } = await supabase
-    .from("profils")
-    .select("nom_agence, plan, telephone")
-    .eq("user_id", userId)
-    .maybeSingle();
-  const plan: IdPlan = data?.plan === "pro" ? "pro" : "gratuit";
+  const [{ data }, { data: planEffectif }] = await Promise.all([
+    supabase.from("profils").select("nom_agence, telephone").eq("user_id", userId).maybeSingle(),
+    // Le plan réellement appliqué : 'pro' seulement pendant l'essai ou une période payée (0007).
+    supabase.rpc("plan_effectif", {}),
+  ]);
+  const plan: IdPlan = planEffectif === "pro" ? "pro" : "gratuit";
   return {
     nomAgence: data?.nom_agence ?? "Mon agence",
     telephone: data?.telephone ?? null,

@@ -307,10 +307,107 @@ export type Database = {
           },
         ];
       };
+      abonnements: {
+        Row: {
+          debut: string;
+          fin: string | null;
+          modifie_le: string;
+          plan: string;
+          statut: string;
+          user_id: string;
+        };
+        Insert: {
+          debut?: string;
+          fin?: string | null;
+          modifie_le?: string;
+          plan?: string;
+          statut?: string;
+          user_id?: string;
+        };
+        Update: {
+          debut?: string;
+          fin?: string | null;
+          modifie_le?: string;
+          plan?: string;
+          statut?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      journal_admin: {
+        Row: {
+          action: string;
+          admin_id: string | null;
+          cible: string | null;
+          created_at: string;
+          details: Json;
+          id: string;
+        };
+        Insert: {
+          action?: string;
+          admin_id?: string | null;
+          cible?: string | null;
+          created_at?: string;
+          details?: Json;
+          id?: string;
+        };
+        Update: {
+          action?: string;
+          admin_id?: string | null;
+          cible?: string | null;
+          created_at?: string;
+          details?: Json;
+          id?: string;
+        };
+        Relationships: [];
+      };
+      paiements_abonnement: {
+        Row: {
+          agence: string;
+          devise: string;
+          fournisseur: string;
+          id: string;
+          jours: number;
+          montant: number;
+          paye_le: string;
+          reference: string;
+          saisi_par: string | null;
+          statut: string;
+          user_id: string | null;
+        };
+        Insert: {
+          agence?: string;
+          devise?: string;
+          fournisseur?: string;
+          id?: string;
+          jours?: number;
+          montant?: number;
+          paye_le?: string;
+          reference?: string;
+          saisi_par?: string | null;
+          statut?: string;
+          user_id?: string | null;
+        };
+        Update: {
+          agence?: string;
+          devise?: string;
+          fournisseur?: string;
+          id?: string;
+          jours?: number;
+          montant?: number;
+          paye_le?: string;
+          reference?: string;
+          saisi_par?: string | null;
+          statut?: string;
+          user_id?: string | null;
+        };
+        Relationships: [];
+      };
       profils: {
         Row: {
           cree_le: string;
           nom_agence: string;
+          derniere_activite: string | null;
           page_annonces: string | null;
           plan: string;
           telephone: string | null;
@@ -319,6 +416,7 @@ export type Database = {
         Insert: {
           cree_le?: string;
           nom_agence?: string;
+          derniere_activite?: string | null;
           page_annonces?: string | null;
           plan?: string;
           telephone?: string | null;
@@ -327,6 +425,7 @@ export type Database = {
         Update: {
           cree_le?: string;
           nom_agence?: string;
+          derniere_activite?: string | null;
           page_annonces?: string | null;
           plan?: string;
           telephone?: string | null;
@@ -393,6 +492,37 @@ export type Database = {
       };
     };
     Functions: {
+      admin_activer: {
+        Args: { p_user: string; p_reference: string; p_montant?: number; p_devise?: string; p_jours?: number };
+        Returns: string;
+      };
+      admin_changer_plan: { Args: { p_user: string; p_plan: string }; Returns: undefined };
+      admin_prolonger: { Args: { p_user: string; p_jours?: number; p_motif?: string }; Returns: string };
+      admin_suspendre: { Args: { p_user: string; p_motif?: string }; Returns: undefined };
+      admin_utilisateurs: {
+        Args: { p_user?: string };
+        Returns: {
+          user_id: string;
+          email: string;
+          nom_agence: string;
+          telephone: string | null;
+          inscrit_le: string;
+          derniere_connexion: string | null;
+          derniere_activite: string | null;
+          plan: string;
+          statut: string;
+          debut: string | null;
+          fin: string | null;
+          nb_biens: number;
+          nb_baux_actifs: number;
+          nb_locataires: number;
+          nb_annonces_en_ligne: number;
+          est_admin: boolean;
+        }[];
+      };
+      est_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      noter_activite: { Args: Record<PropertyKey, never>; Returns: undefined };
+      plan_effectif: { Args: { p_user?: string }; Returns: string };
       annonces_publiques: {
         Args: { p_page: string }
         Returns: {

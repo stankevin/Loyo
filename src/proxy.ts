@@ -9,17 +9,23 @@ import {
 /**
  * Le « videur ».
  * 1. Rafraîchit la session Supabase à chaque requête (cookies).
- * 2. Renvoie vers /connexion toute visite de /tableau-de-bord sans session.
- * 3. Renvoie vers /tableau-de-bord une personne déjà connectée qui ouvre /connexion ou /inscription.
+ * 2. Renvoie vers /connexion toute visite de /tableau-de-bord ou /admin sans session.
+ * 3. /admin : une personne connectée qui n'est pas admin reçoit une 404 (on ne révèle pas que la page existe).
+ *    Le layout de /admin et chaque Server Action admin revérifient, et la base aussi.
+ * 4. Note la dernière activité de l'agence (au plus une fois toutes les 5 minutes, grâce à un cookie).
+ * 5. Renvoie vers /tableau-de-bord une personne déjà connectée qui ouvre /connexion ou /inscription.
  *
  * Tout le reste est public : le site, /auth/*, /annonces/[page] (les annonces publiées d'une agence) et /rapport/[jeton] (le rapport
  * propriétaire, protégé par son jeton secret et non par un compte).
  */
+const COOKIE_ACTIVITE = "loyo_activite";
+
 export async function proxy(requete: NextRequest) {
   let reponse = NextResponse.next({ request: requete });
   const chemin = requete.nextUrl.pathname;
-  const zoneProtegee =
-    chemin === "/tableau-de-bord" || chemin.startsWith("/tableau-de-bord/");
+  const espaceAgence = chemin === "/tableau-de-bord" || chemin.startsWith("/tableau-de-bord/");
+  const espaceAdmin = chemin === "/admin" || chemin.startsWith("/admin/");
+  const zoneProtegee = espaceAgence || espaceAdmin;
   const pageDeConnexion = chemin === "/connexion" || chemin === "/inscription";
 
   if (!supabaseConfigure()) {
@@ -56,6 +62,25 @@ export async function proxy(requete: NextRequest) {
     const url = new URL("/connexion", requete.url);
     url.searchParams.set("suite", chemin);
     return NextResponse.redirect(url);
+  }
+  if (espaceAdmin) {
+    const { data: admin } = await supabase.rpc("est_admin");
+    if (admin !== true) {
+      // Réécrit vers une adresse qui n'existe pas : la page 404 habituelle, avec le statut 404.
+      const introuvable = NextResponse.rewrite(new URL("/page-introuvable", requete.url), { status: 404 });
+      reponse.cookies.getAll().forEach((c) => introuvable.cookies.set(c));
+      return introuvable;
+    }
+  }
+  if (espaceAgence && connecte && !requete.cookies.get(COOKIE_ACTIVITE)) {
+    await supabase.rpc("noter_activite");
+    reponse.cookies.set(COOKIE_ACTIVITE, "1", {
+      maxAge: 300,
+      httpOnly: true,
+      sameSite: "lax",
+      secure: requete.nextUrl.protocol === "https:",
+      path: "/",
+    });
   }
   if (pageDeConnexion && connecte) {
     return NextResponse.redirect(new URL("/tableau-de-bord", requete.url));

@@ -49,10 +49,12 @@ export function formaterDate(iso: string): string {
   return dateLongue.format(lireDate(iso));
 }
 
-/** « +2250700000001 » → « +225 07 00 00 00 01 » (lisible). */
+/** « +2250700000001 » → « +225 07 00 00 00 01 », « +22670000099 » → « +226 70 00 00 99 » (lisible). */
 export function formaterTelephone(tel: string | null | undefined): string {
   if (!tel) return "";
   const m = /^\+225(\d{10})$/.exec(tel);
   if (m) return `+225 ${m[1].replace(/(\d{2})(?=\d)/g, "$1 ")}`;
+  const bf = /^\+226(\d{8})$/.exec(tel);
+  if (bf) return `+226 ${bf[1].replace(/(\d{2})(?=\d)/g, "$1 ")}`;
   return tel;
 }

@@ -33,3 +33,8 @@ export function decalerMois(mois: string, n: number): string {
 export function cleMois(mois: string): string {
   return mois.slice(0, 7);
 }
+
+/** L'instant présent, en millisecondes (même règle : après une lecture dynamique). */
+export function maintenant(): number {
+  return new Date().getTime();
+}
