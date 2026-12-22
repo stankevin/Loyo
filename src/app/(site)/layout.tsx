@@ -54,7 +54,7 @@ export default function MiseEnPageSite({ children }: LayoutProps<"/">) {
           <div>
             <Logo />
             <p className="mt-4 font-bold">{site.slogan}.</p>
-            <p className="mt-1 text-sm text-texte-doux">Fait pour les agences d&apos;Abidjan.</p>
+            <p className="mt-1 text-sm text-texte-doux">Fait pour les agences de Ouagadougou.</p>
           </div>
           <ColonnePied titre="Produit">
             <LienPied href="/annonces">Logements à louer</LienPied>

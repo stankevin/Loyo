@@ -1,6 +1,6 @@
 # Loyo · règles du projet
 
-Loyo : le suivi des loyers pour les agences immobilières (Abidjan d'abord). Next.js 16 (App Router, Cache Components), Supabase (Postgres + Auth), Tailwind CSS 4. Tout le texte de l'interface est en français, au tutoiement.
+Loyo : le suivi des loyers pour les agences immobilières (Ouagadougou d'abord). Next.js 16 (App Router, Cache Components), Supabase (Postgres + Auth), Tailwind CSS 4. Tout le texte de l'interface est en français, au tutoiement.
 
 ## Sécurité (non négociable)
 - Jamais de clé dans le code, jamais d'affichage du contenu de `.env.local`. Seules `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` sont utilisées. La clé secrète Supabase (secret / service_role) n'est **jamais** utilisée par l'application.
@@ -23,7 +23,8 @@ Loyo : le suivi des loyers pour les agences immobilières (Abidjan d'abord). Nex
 - Pour toute interface, lis et applique .claude/skills/frontend-design/SKILL.md.
 - Direction actuelle « Le registre » (papier réglé, verts du logo, marge rouge) : docs/direction-design.md. Une seule police : Libre Franklin.
 - Jetons de couleur uniquement (`bg-fond`, `text-texte`, `bg-accent`, `text-succes`, `bg-alerte-doux`…), définis dans `src/app/globals.css` (clair et sombre). Aucune couleur Tailwind brute (`bg-blue-500`), aucun dégradé.
-- Montants : toujours `formaterMontant()` (src/lib/format.ts) et la classe `chiffres` (chiffres tabulaires).
+- Le prix de Loyo est en dollars (`plans` dans src/config/site.ts, affiché par `formaterArgent()`), les loyers en FCFA.
+- Montants des loyers : toujours `formaterMontant()` (src/lib/format.ts) et la classe `chiffres` (chiffres tabulaires).
 - Un statut = un badge avec du texte, jamais une couleur seule.
 - Mobile d'abord (375 px), zones tactiles de 44 px minimum.
 - Interdits : emojis dans les titres, rangées de trois cartes identiques avec icône, textes creux (« Boostez », « Révolutionnez »), ombres partout, animations gratuites, faux témoignages, faux logos, faux chiffres d'utilisateurs.

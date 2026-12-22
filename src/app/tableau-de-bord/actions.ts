@@ -362,13 +362,13 @@ export async function chargerExempleKaya(_etat: Etat, _donnees: FormData): Promi
       .select("id", { count: "exact", head: true });
     if ((nbPersonnes ?? 0) > 0) return { erreur: "L'exemple ne se charge que dans une agence vide." };
 
-    // 1. Propriétaires : un à Abidjan, une à Paris, un à Montréal.
+    // 1. Propriétaires : un à Ouagadougou, une à Paris, un à Montréal.
     const { data: proprios, error: e1 } = await supabase
       .from("proprietaires")
       .insert([
-        { nom_complet: "Bamba Seydou", telephone: "+2250700000101", pays: "Côte d'Ivoire" },
-        { nom_complet: "Aya Kouassi", telephone: "+33600000102", email: "aya.kouassi@exemple.invalid", pays: "France" },
-        { nom_complet: "Koffi N'Guessan", telephone: "+15140000103", pays: "Canada" },
+        { nom_complet: "Seydou Ouédraogo", telephone: "+22600000101", pays: "Burkina Faso" },
+        { nom_complet: "Awa Kaboré", telephone: "+33600000102", email: "awa.kabore@exemple.invalid", pays: "France" },
+        { nom_complet: "Paul Zongo", telephone: "+15140000103", pays: "Canada" },
       ])
       .select("id, nom_complet");
     if (e1 || !proprios) throw new Error(e1?.message ?? "proprietaires");
@@ -378,14 +378,14 @@ export async function chargerExempleKaya(_etat: Etat, _donnees: FormData): Promi
     const { data: biens, error: e2 } = await supabase
       .from("biens")
       .insert([
-        { nom: "Villa Les Flamboyants", type: "villa", quartier: "Cocody", adresse: "Cocody Ambassades", proprietaire_id: P["Aya Kouassi"] },
-        { nom: "Appartement A3", type: "appartement", quartier: "Riviera", adresse: "Riviera Palmeraie, imm. Les Palmiers", proprietaire_id: P["Aya Kouassi"] },
-        { nom: "Appartement B1", type: "appartement", quartier: "Riviera", adresse: "Riviera Palmeraie, imm. Les Palmiers", proprietaire_id: P["Aya Kouassi"] },
-        { nom: "Studio Marcory 2", type: "studio", quartier: "Marcory", adresse: "Marcory Zone 4", proprietaire_id: P["Bamba Seydou"] },
-        { nom: "Studio Marcory 5", type: "studio", quartier: "Marcory", adresse: "Marcory Zone 4", proprietaire_id: P["Bamba Seydou"] },
-        { nom: "Duplex Angré", type: "villa", quartier: "Angré", adresse: "Angré 8e tranche", proprietaire_id: P["Koffi N'Guessan"] },
-        { nom: "Bureau Plateau 4e", type: "bureau", quartier: "Plateau", adresse: "Avenue Chardy", proprietaire_id: P["Koffi N'Guessan"] },
-        { nom: "Magasin Angré", type: "magasin", quartier: "Angré", adresse: "Angré Château", proprietaire_id: P["Bamba Seydou"] },
+        { nom: "Villa Les Flamboyants", type: "villa", quartier: "Ouaga 2000", ville: "Ouagadougou", adresse: "Ouaga 2000, zone A", proprietaire_id: P["Awa Kaboré"] },
+        { nom: "Appartement A3", type: "appartement", quartier: "Zone du Bois", ville: "Ouagadougou", adresse: "Zone du Bois, imm. Les Palmiers", proprietaire_id: P["Awa Kaboré"] },
+        { nom: "Appartement B1", type: "appartement", quartier: "Zone du Bois", ville: "Ouagadougou", adresse: "Zone du Bois, imm. Les Palmiers", proprietaire_id: P["Awa Kaboré"] },
+        { nom: "Studio Gounghin 2", type: "studio", quartier: "Gounghin", ville: "Ouagadougou", adresse: "Gounghin Sud", proprietaire_id: P["Seydou Ouédraogo"] },
+        { nom: "Studio Gounghin 5", type: "studio", quartier: "Gounghin", ville: "Ouagadougou", adresse: "Gounghin Sud", proprietaire_id: P["Seydou Ouédraogo"] },
+        { nom: "Duplex Koulouba", type: "villa", quartier: "Koulouba", ville: "Ouagadougou", adresse: "Koulouba", proprietaire_id: P["Paul Zongo"] },
+        { nom: "Bureau Centre-ville 4e", type: "bureau", quartier: "Centre-ville", ville: "Ouagadougou", adresse: "Avenue Kwamé N'Krumah", proprietaire_id: P["Paul Zongo"] },
+        { nom: "Magasin Pissy", type: "magasin", quartier: "Pissy", ville: "Ouagadougou", adresse: "Pissy", proprietaire_id: P["Seydou Ouédraogo"] },
       ])
       .select("id, nom");
     if (e2 || !biens) throw new Error(e2?.message ?? "biens");
@@ -393,31 +393,31 @@ export async function chargerExempleKaya(_etat: Etat, _donnees: FormData): Promi
 
     // 3. Sept locataires, numéros fictifs.
     const noms = [
-      "Konan Yao",
-      "Mariam Diabaté",
-      "Ibrahim Touré",
-      "Adjoua Koné",
-      "Serge Gnagne",
-      "Fatou Ouattara",
-      "Cabinet Ahoua",
+      "Issa Sawadogo",
+      "Mariam Compaoré",
+      "Ibrahim Traoré",
+      "Aminata Kinda",
+      "Serge Nikiéma",
+      "Fatou Sanou",
+      "Cabinet Tapsoba",
     ];
     const { data: locs, error: e3 } = await supabase
       .from("locataires")
-      .insert(noms.map((nom, i) => ({ nom_complet: nom, telephone: `+22507000000${String(i + 1).padStart(2, "0")}` })))
+      .insert(noms.map((nom, i) => ({ nom_complet: nom, telephone: `+226000000${String(i + 1).padStart(2, "0")}` })))
       .select("id, nom_complet");
     if (e3 || !locs) throw new Error(e3?.message ?? "locataires");
     const L = Object.fromEntries(locs.map((l) => [l.nom_complet, l.id]));
 
-    // 4. Sept baux (le Magasin Angré reste vacant), commencés il y a 6 mois.
+    // 4. Sept baux (le Magasin Pissy reste vacant), commencés il y a 6 mois.
     const debut = decalerMois(moisCourant(), -6);
     const baux = [
-      { bien: "Villa Les Flamboyants", loc: "Konan Yao", loyer: 450000, jour: 5 },
-      { bien: "Appartement A3", loc: "Mariam Diabaté", loyer: 180000, jour: 5 },
-      { bien: "Appartement B1", loc: "Ibrahim Touré", loyer: 175000, jour: 10 },
-      { bien: "Studio Marcory 2", loc: "Adjoua Koné", loyer: 75000, jour: 1 },
-      { bien: "Studio Marcory 5", loc: "Serge Gnagne", loyer: 80000, jour: 1 },
-      { bien: "Duplex Angré", loc: "Fatou Ouattara", loyer: 350000, jour: 1 },
-      { bien: "Bureau Plateau 4e", loc: "Cabinet Ahoua", loyer: 400000, jour: 5 },
+      { bien: "Villa Les Flamboyants", loc: "Issa Sawadogo", loyer: 450000, jour: 5 },
+      { bien: "Appartement A3", loc: "Mariam Compaoré", loyer: 180000, jour: 5 },
+      { bien: "Appartement B1", loc: "Ibrahim Traoré", loyer: 175000, jour: 10 },
+      { bien: "Studio Gounghin 2", loc: "Aminata Kinda", loyer: 75000, jour: 1 },
+      { bien: "Studio Gounghin 5", loc: "Serge Nikiéma", loyer: 80000, jour: 1 },
+      { bien: "Duplex Koulouba", loc: "Fatou Sanou", loyer: 350000, jour: 1 },
+      { bien: "Bureau Centre-ville 4e", loc: "Cabinet Tapsoba", loyer: 400000, jour: 5 },
     ];
     const { error: e4 } = await supabase.from("baux").insert(
       baux.map((b) => ({
@@ -445,20 +445,20 @@ export async function chargerExempleKaya(_etat: Etat, _donnees: FormData): Promi
 
     // 6. Des paiements variés.
     //    Mois -2 et -1 : tout est payé.
-    //    Mois en cours : 4 payés, un partiel (Ibrahim Touré),
-    //    deux en retard (Adjoua Koné et Serge Gnagne, échéance le 1er).
+    //    Mois en cours : 4 payés, un partiel (Ibrahim Traoré),
+    //    deux en retard (Aminata Kinda et Serge Nikiéma, échéance le 1er).
     const jour = aujourdhui();
     const paiements: { echeance_id: string; montant: number; paye_le: string; moyen: "especes" | "mobile_money" | "virement" }[] = [];
     const moyenDe = (nom: string) =>
-      nom === "Cabinet Ahoua" ? "virement" : nom === "Konan Yao" || nom === "Fatou Ouattara" ? "virement" : "mobile_money";
+      nom === "Cabinet Tapsoba" ? "virement" : nom === "Issa Sawadogo" || nom === "Fatou Sanou" ? "virement" : "mobile_money";
     const datePaiement = (limite: string) => (limite < jour ? limite : jour);
     for (const e of echs) {
       const nom = e.locataire_nom ?? "";
       const limite = e.date_limite as string;
       const du = e.montant_du as number;
-      if (e.mois !== m0 || ["Konan Yao", "Mariam Diabaté", "Cabinet Ahoua", "Fatou Ouattara"].includes(nom)) {
+      if (e.mois !== m0 || ["Issa Sawadogo", "Mariam Compaoré", "Cabinet Tapsoba", "Fatou Sanou"].includes(nom)) {
         paiements.push({ echeance_id: e.id as string, montant: du, paye_le: datePaiement(limite), moyen: moyenDe(nom) });
-      } else if (nom === "Ibrahim Touré") {
+      } else if (nom === "Ibrahim Traoré") {
         paiements.push({ echeance_id: e.id as string, montant: 100000, paye_le: jour, moyen: "especes" });
       }
     }

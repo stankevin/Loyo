@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Champ, cls } from "@/components/ui";
+import { site } from "@/config/site";
 import { LIBELLES_TYPE_BIEN, TYPES_BIEN, type Bien } from "@/lib/types";
 
 /** Les champs d'un bien, partagés par l'ajout et la modification. */
@@ -44,12 +45,12 @@ export function ChampsBien({
           </select>
         </Champ>
         <Champ libelle="Quartier">
-          <input name="quartier" required maxLength={60} defaultValue={bien?.quartier} placeholder="Cocody" className={cls.champ} />
+          <input name="quartier" required maxLength={60} defaultValue={bien?.quartier} placeholder="Gounghin" className={cls.champ} />
         </Champ>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Champ libelle="Ville">
-          <input name="ville" required maxLength={60} defaultValue={bien?.ville ?? "Abidjan"} className={cls.champ} />
+          <input name="ville" required maxLength={60} defaultValue={bien?.ville ?? site.ville} className={cls.champ} />
         </Champ>
         <Champ libelle="Adresse (facultatif)">
           <input name="adresse" maxLength={200} defaultValue={bien?.adresse ?? ""} placeholder="Rue, immeuble, repère" className={cls.champ} />

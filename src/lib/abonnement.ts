@@ -1,3 +1,5 @@
+import { plans } from "@/config/site";
+
 // L'abonnement d'une agence, vu par l'admin. Fonctions pures : utilisables partout.
 
 export type EtatAbonnement = "essai" | "actif" | "expire_bientot" | "expire" | "inactif" | "suspendu";
@@ -13,8 +15,8 @@ export const ETATS: { cle: EtatAbonnement; libelle: string; classe: string }[] =
 
 export const LIBELLES_ETAT = Object.fromEntries(ETATS.map((e) => [e.cle, e.libelle])) as Record<EtatAbonnement, string>;
 
-/** Le plan payant et son prix, pour l'admin (le site public garde ses propres tarifs). */
-export const PRIX_PLAN = { pro: { nom: "Agence", montant: 49, devise: "USD" as const } };
+/** Le plan payant et son prix : celui du site public (src/config/site.ts). */
+export const PRIX_PLAN = { pro: { nom: plans.pro.nom, montant: plans.pro.prixMensuel, devise: "USD" as const } };
 export const LIBELLES_PLAN: Record<string, string> = { gratuit: "Découverte", pro: "Agence" };
 export const ALERTE_JOURS = 7;
 

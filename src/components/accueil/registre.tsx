@@ -14,18 +14,18 @@ type Ligne = {
 };
 
 const LIGNES: Ligne[] = [
-  { jour: "1er", nom: "Adjoua Koné", logement: "Studio Marcory 2", montant: "75\u00a0000", statut: "en_retard" },
-  { jour: "1er", nom: "Serge Gnagne", logement: "Studio Marcory 5", montant: "80\u00a0000", statut: "en_retard" },
+  { jour: "1er", nom: "Aminata Kinda", logement: "Studio Gounghin 2", montant: "75\u00a0000", statut: "en_retard" },
+  { jour: "1er", nom: "Serge Nikiéma", logement: "Studio Gounghin 5", montant: "80\u00a0000", statut: "en_retard" },
   {
     jour: "10",
-    nom: "Ibrahim Touré",
-    logement: "Appartement B1, Riviera",
+    nom: "Ibrahim Traoré",
+    logement: "Appartement B1, Zone du Bois",
     montant: "175\u00a0000",
     detail: "reste 75\u00a0000",
     statut: "partielle",
   },
-  { jour: "1er", nom: "Fatou Ouattara", logement: "Duplex Angré", montant: "350\u00a0000", statut: "payee" },
-  { jour: "5", nom: "Mariam Diabaté", logement: "Appartement A3, Riviera", montant: "180\u00a0000", statut: "payee" },
+  { jour: "1er", nom: "Fatou Sanou", logement: "Duplex Koulouba", montant: "350\u00a0000", statut: "payee" },
+  { jour: "5", nom: "Mariam Compaoré", logement: "Appartement A3, Zone du Bois", montant: "180\u00a0000", statut: "payee" },
 ];
 
 export function PageRegistre() {
@@ -87,7 +87,7 @@ export function MessageRelance() {
   return (
     <figure className="max-w-sm">
       <blockquote className="rounded-lg rounded-tl-none bg-succes-doux px-4 py-3 text-[15px] leading-relaxed text-texte">
-        Bonjour Adjoua, votre loyer de décembre 2026 (75&nbsp;000&nbsp;FCFA) pour Studio Marcory 2 n&apos;est pas encore
+        Bonjour Aminata, votre loyer de décembre 2026 (75&nbsp;000&nbsp;FCFA) pour Studio Gounghin 2 n&apos;est pas encore
         réglé. Merci de nous contacter. Kaya Immo
       </blockquote>
       <figcaption className="mt-2 text-sm text-texte-doux">

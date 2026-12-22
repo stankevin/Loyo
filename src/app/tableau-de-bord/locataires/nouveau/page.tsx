@@ -16,7 +16,7 @@ export default function PageNouveauLocataire() {
           <Champ libelle="Nom complet">
             <input name="nom_complet" required maxLength={120} autoComplete="off" className={cls.champ} />
           </Champ>
-          <Champ libelle="Téléphone WhatsApp" aide="07 00 00 00 01 (Côte d'Ivoire) ou au format international : +33 6 12 34 56 78.">
+          <Champ libelle="Téléphone WhatsApp" aide="70 00 00 01 (Burkina Faso) ou au format international : +33 6 12 34 56 78.">
             <input name="telephone" type="tel" inputMode="tel" required className={cls.champ} />
           </Champ>
           <div className="flex gap-2 pt-1">

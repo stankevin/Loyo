@@ -13,9 +13,9 @@ import { LIBELLES_TYPE_BIEN, TYPES_BIEN, type TypeBien } from "@/lib/types";
 
 // Tous les logements disponibles, toutes agences confondues (fonction annonces_toutes_agences, 0006).
 export const metadata: Metadata = {
-  title: "Logements à louer à Abidjan",
+  title: "Logements à louer à Ouagadougou",
   description:
-    "Appartements, studios, villas, magasins et bureaux à louer à Abidjan, avec photos, loyer, caution et avance. Écris directement à l'agence sur WhatsApp.",
+    "Appartements, studios, villas, magasins et bureaux à louer à Ouagadougou, avec photos, loyer, caution et avance. Écris directement à l'agence sur WhatsApp.",
 };
 
 const LOYERS_MAX = [50_000, 100_000, 150_000, 200_000, 300_000, 500_000, 1_000_000] as const;
@@ -43,7 +43,7 @@ export default function PageToutesAnnonces({ searchParams }: PageProps<"/annonce
     <main>
       <section className="bg-profond text-sur-profond">
         <div className="mx-auto max-w-6xl px-4 pb-10 pt-10 sm:px-6 sm:pb-14 sm:pt-14">
-          <h1 className="max-w-3xl text-[2.4rem] leading-[1.05] sm:text-6xl">Logements à louer à Abidjan</h1>
+          <h1 className="max-w-3xl text-[2.4rem] leading-[1.05] sm:text-6xl">Logements à louer à Ouagadougou</h1>
           <p className="mt-5 max-w-2xl text-lg text-profond-doux">
             Les logements libres des agences qui tiennent leurs loyers avec Loyo : photos, loyer, caution et avance.
             Pour visiter, tu écris directement à l&apos;agence sur WhatsApp.

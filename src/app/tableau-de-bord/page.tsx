@@ -77,7 +77,7 @@ async function CeMois({ searchParams }: { searchParams: PageProps<"/tableau-de-b
             montre qui est en retard.
           </p>
           <p className="mt-2 max-w-md text-sm text-texte-doux">
-            Tu veux d&apos;abord voir à quoi ça ressemble ? Charge l&apos;exemple d&apos;une agence fictive de Cocody,
+            Tu veux d&apos;abord voir à quoi ça ressemble ? Charge l&apos;exemple d&apos;une agence fictive de Ouagadougou,
             avec 8 biens et 3 mois de loyers. Tu pourras tout supprimer ensuite.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">

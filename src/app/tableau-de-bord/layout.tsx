@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { LogOut } from "lucide-react";
+import { LogOut, ShieldCheck } from "lucide-react";
 import { Suspense } from "react";
 import { Logo } from "@/components/logo";
 import { NavigationBas, NavigationLaterale } from "@/components/navigation";
+import { estAdmin } from "@/lib/admin";
 import { exigerUtilisateur } from "@/lib/auth";
 import { lireProfil } from "@/lib/donnees";
 import { plans } from "@/config/site";
@@ -18,6 +19,9 @@ export default function MiseEnPageEspace({ children }: LayoutProps<"/tableau-de-
         </Link>
         <NavigationLaterale />
         <div className="mt-auto">
+          <Suspense fallback={null}>
+            <LienAdmin className="mb-2 flex min-h-11 items-center gap-3 rounded px-3 text-sm font-semibold text-texte-doux transition-colors hover:bg-surface-2 hover:text-texte" />
+          </Suspense>
           <Suspense fallback={<div className="h-16 rounded-lg bg-surface-2" />}>
             <Agence />
           </Suspense>
@@ -39,20 +43,37 @@ export default function MiseEnPageEspace({ children }: LayoutProps<"/tableau-de-
           <Link href="/tableau-de-bord" aria-label="Loyo, ce mois-ci" className="rounded-lg">
             <Logo />
           </Link>
-          <form action={seDeconnecter}>
-            <button
-              type="submit"
-              aria-label="Se déconnecter"
-              className="grid size-11 place-items-center rounded text-texte-doux transition-colors hover:bg-surface-2 hover:text-texte"
-            >
-              <LogOut aria-hidden="true" className="size-5" />
-            </button>
-          </form>
+          <div className="flex items-center gap-1">
+            <Suspense fallback={null}>
+              <LienAdmin className="flex min-h-11 items-center gap-2 rounded px-2 text-sm font-semibold text-accent" />
+            </Suspense>
+            <form action={seDeconnecter}>
+              <button
+                type="submit"
+                aria-label="Se déconnecter"
+                className="grid size-11 place-items-center rounded text-texte-doux transition-colors hover:bg-surface-2 hover:text-texte"
+              >
+                <LogOut aria-hidden="true" className="size-5" />
+              </button>
+            </form>
+          </div>
         </header>
         <main className="mx-auto max-w-5xl px-4 pb-32 pt-6 sm:px-6 lg:px-10 lg:pb-14 lg:pt-10">{children}</main>
       </div>
       <NavigationBas />
     </div>
+  );
+}
+
+/** Visible par les admins seulement. Un simple raccourci : /admin garde ses propres contrôles. */
+async function LienAdmin({ className }: { className: string }) {
+  const { supabase } = await exigerUtilisateur();
+  if (!(await estAdmin(supabase))) return null;
+  return (
+    <Link href="/admin" className={className}>
+      <ShieldCheck aria-hidden="true" className="size-[18px] shrink-0" />
+      Espace admin
+    </Link>
   );
 }
 

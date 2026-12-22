@@ -1,8 +1,8 @@
 # Cahier des charges · Loyo
 
 ## Le client
-Le gérant d'une agence immobilière de 3 à 8 personnes à Abidjan (puis Douala, Kinshasa), qui gère 30 à 200 logements pour 10 à 60 propriétaires, dont beaucoup vivent à l'étranger.
-Exemple : Kaya Immo, Cocody, 40 biens.
+Le gérant d'une agence immobilière de 3 à 8 personnes à Ouagadougou (puis Abidjan), qui gère 30 à 200 logements pour 10 à 60 propriétaires, dont beaucoup vivent à l'étranger.
+Exemple : Kaya Immo, Ouagadougou, 40 biens.
 
 ## La douleur
 En fin de mois, il appelle les locataires un par un avec un cahier, recopie dans Excel, envoie des captures WhatsApp aux propriétaires. 2 à 3 jours perdus par mois, des loyers qui dorment.
@@ -25,8 +25,8 @@ Un compte = une agence. Une agence ne voit, ne modifie et ne relie jamais rien q
 | Plan | Prix | Biens |
 |---|---|---|
 | Découverte | Gratuit | jusqu'à 5 |
-| Agence | 15 000 FCFA / mois | jusqu'à 40 |
-| Sur demande | à partir de 30 000 FCFA / mois | jusqu'à 150 |
+| Agence | 49 $ / mois | jusqu'à 40 |
+| Sur demande | prix fixé avec le client | jusqu'à 150 |
 
 ## Mesure du succès
 3 agences qui l'utilisent chaque semaine pendant un mois.

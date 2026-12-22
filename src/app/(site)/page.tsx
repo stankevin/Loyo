@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
@@ -7,7 +6,6 @@ import { TableauTarifs } from "@/components/tarifs";
 import { BadgeStatut, cls } from "@/components/ui";
 import { plans } from "@/config/site";
 import { formaterMontant } from "@/lib/format";
-import photoLagune from "@/assets/photos/abidjan-lagune.webp";
 
 // Direction « Le registre » : voir docs/direction-design.md.
 /** Le bouton clair posé sur le vert forêt (ouverture et dernier appel). */
@@ -24,8 +22,8 @@ export default function Accueil() {
       <Section id="matinee" titre="Ta matinée avec Loyo">
         <Matinee />
       </Section>
-      <Section id="abidjan" titre="Fait pour Abidjan">
-        <Abidjan />
+      <Section id="ouagadougou" titre="Fait pour Ouagadougou">
+        <Ouagadougou />
       </Section>
       <Section id="annonces" titre="Tes logements libres, en annonces">
         <AnnoncesAccueil />
@@ -175,7 +173,7 @@ function Matinee() {
           laquelle ils étaient dus.
         </p>
         <p className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-          <span className="font-semibold text-texte">Adjoua Koné</span>
+          <span className="font-semibold text-texte">Aminata Kinda</span>
           <span className="chiffres">75&nbsp;000&nbsp;F</span>
           <BadgeStatut statut="en_retard" />
         </p>
@@ -188,7 +186,7 @@ function Matinee() {
       </Moment>
       <Moment heure="14 h 00" titre="Tu notes le paiement">
         <p>
-          Adjoua passe à l&apos;agence et paie en espèces. Tu cliques sur « Encaisser », tu notes 75&nbsp;000&nbsp;F :
+          Aminata passe à l&apos;agence et paie en espèces. Tu cliques sur « Encaisser », tu notes 75&nbsp;000&nbsp;F :
           son loyer passe à Payé et le total du mois se met à jour.
         </p>
       </Moment>
@@ -208,54 +206,40 @@ function Moment({ heure, titre, children }: { heure: string; titre: string; chil
   );
 }
 
-/* ─── Fait pour Abidjan ────────────────────────────────────────────────── */
+/* ─── Fait pour Ouagadougou ────────────────────────────────────────────── */
 
 const FAITS: [string, string][] = [
   ["Des montants en FCFA", "Alignés en colonnes, sans centimes."],
-  ["Des numéros +225", "Tu tapes 07 00 00 00 00, Loyo comprend."],
+  ["Des numéros +226", "Tu tapes 70 00 00 00, Loyo comprend."],
   ["Espèces, Mobile Money, virement", "Et les paiements en plusieurs fois."],
   ["WhatsApp d'abord", "Le canal que tes locataires lisent vraiment."],
 ];
 
-function Abidjan() {
+function Ouagadougou() {
   return (
-    <div className="grid gap-8 xl:grid-cols-[1fr_19rem]">
-      <div>
-        <p className="max-w-xl text-lg text-texte-doux">
-          Des locataires à Marcory, Cocody ou Yopougon. Des propriétaires à Paris ou à Montréal. Des loyers payés en
-          espèces au comptoir de l&apos;agence. Loyo part de là.
-        </p>
-        <figure className="mt-8">
-          <Image
-            src={photoLagune}
-            alt="Abidjan vu d'en haut : le boulevard au bord de la lagune Ébrié, les tours du Plateau et la cathédrale Saint-Paul."
-            placeholder="blur"
-            sizes="(min-width: 1280px) 560px, (min-width: 1024px) 700px, 100vw"
-            className="aspect-[16/10] w-full rounded-lg object-cover object-[50%_62%]"
-          />
-          <figcaption className="mt-2 text-xs text-texte-doux">
-            Le Plateau et la lagune Ébrié. Photo de djebi abraham philippe, sur Unsplash.
-          </figcaption>
-        </figure>
-      </div>
-      <dl className="self-start divide-y divide-bordure border-y border-bordure">
+    <>
+      <p className="max-w-xl text-lg text-texte-doux">
+        Des locataires à Gounghin, Pissy ou Tampouy. Des propriétaires à Paris ou à Montréal. Des loyers payés en
+        espèces au comptoir de l&apos;agence. Loyo part de là.
+      </p>
+      <dl className="mt-8 grid gap-x-10 border-t border-bordure sm:grid-cols-2">
         {FAITS.map(([terme, definition]) => (
-          <div key={terme} className="py-4">
+          <div key={terme} className="border-b border-bordure py-4">
             <dt className="font-bold">{terme}</dt>
             <dd className="mt-0.5 text-texte-doux">{definition}</dd>
           </div>
         ))}
       </dl>
-    </div>
+    </>
   );
 }
 
 /* ─── Le rapport du propriétaire ───────────────────────────────────────── */
 
 const RAPPORT: [string, string, string][] = [
-  ["Villa Les Flamboyants", "Cocody, 450\u00a0000\u00a0F", "payee"],
-  ["Appartement A3", "Riviera, 180\u00a0000\u00a0F", "payee"],
-  ["Appartement B1", "Riviera, reste 75\u00a0000\u00a0F", "partielle"],
+  ["Villa Les Flamboyants", "Ouaga 2000, 450\u00a0000\u00a0F", "payee"],
+  ["Appartement A3", "Zone du Bois, 180\u00a0000\u00a0F", "payee"],
+  ["Appartement B1", "Zone du Bois, reste 75\u00a0000\u00a0F", "partielle"],
 ];
 
 /* ─── Annonces : la page publique des logements libres ──────────────────── */
@@ -301,7 +285,7 @@ function AnnoncesAccueil() {
           </div>
           <div className="p-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
-              <p className="text-lg font-extrabold">Appartement, Riviera</p>
+              <p className="text-lg font-extrabold">Appartement, Zone du Bois</p>
               <span className="inline-flex shrink-0 items-center gap-1.5 rounded-[3px] bg-succes-doux px-2 py-0.5 text-xs font-semibold text-succes ring-1 ring-current/25 ring-inset">
                 <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
                 Libre maintenant
@@ -351,7 +335,7 @@ function Proprietaire() {
       <figure>
         <div className="rounded-lg border border-bordure bg-surface p-4">
           <p className="text-sm text-texte-doux">Rapport de Kaya Immo</p>
-          <p className="text-xl font-extrabold">Aya Kouassi</p>
+          <p className="text-xl font-extrabold">Awa Kaboré</p>
           <div className="mt-4 rounded-lg bg-profond p-4 text-sur-profond">
             <p className="text-sm text-profond-doux">Encaissé en décembre</p>
             <p className="chiffres text-3xl font-extrabold">730&nbsp;000&nbsp;F</p>
@@ -473,7 +457,7 @@ function DernierAppel() {
         <div className="max-w-2xl">
           <h2 className="text-4xl leading-[1.05] sm:text-5xl">Essaie avec l&apos;agence d&apos;exemple.</h2>
           <p className="mt-5 text-lg text-profond-doux">
-            Crée ton agence, puis charge Kaya Immo, une agence fictive de Cocody, en un clic. Tu verras ton mois comme
+            Crée ton agence, puis charge Kaya Immo, une agence fictive de Ouagadougou, en un clic. Tu verras ton mois comme
             il sera demain matin. Tu pourras tout supprimer ensuite.
           </p>
           <Link

@@ -5,7 +5,7 @@ Les règles de `CLAUDE.md` (jetons, badges de statut, 44 px, pas de dégradé) p
 
 ## Le sujet
 
-- **Produit** : le suivi des loyers d'une agence immobilière d'Abidjan qui gère 30 à 200 logements.
+- **Produit** : le suivi des loyers d'une agence immobilière de Ouagadougou qui gère 30 à 200 logements.
 - **Public** : le gérant ou la gérante d'agence, surtout sur téléphone. Aujourd'hui, ses loyers vivent dans un
   cahier à grands carreaux, écrits au stylo bille bleu, avec une marge rouge, et dans WhatsApp.
 - **Travail du site** : faire créer une agence (et charger l'exemple Kaya Immo).
@@ -62,10 +62,10 @@ Accueil, ordinateur
 │ [logo] Loyo                      Tarifs  Connexion  [Créer…]     │
 ├──────────────────────────────────────────────────────────────────┤
 │ Chaque matin, tu sais       ┃ Décembre, Kaya Immo                │
-│ qui n'a pas payé            ┃ Adjoua Koné        75 000  [Retard]│
-│ son loyer.                  ┃ Serge Gnagne       80 000  [Retard]│
-│ Texte court.                ┃ Ibrahim Touré     175 000  [Partiel│
-│ [Créer mon agence]  Tarifs  ┃ Fatou Ouattara    350 000  [Payé]  │
+│ qui n'a pas payé            ┃ Aminata Kinda        75 000  [Retard]│
+│ son loyer.                  ┃ Serge Nikiéma       80 000  [Retard]│
+│ Texte court.                ┃ Ibrahim Traoré     175 000  [Partiel│
+│ [Créer mon agence]  Tarifs  ┃ Fatou Sanou    350 000  [Payé]  │
 │                             ┃ Encaissé  1 480 000 sur 1 710 000  │
 ├─────────────┬────────────────────────────────────────────────────┤
 │ Titre de    │ Contenu en lignes réglées, pas en cartes           │
@@ -76,7 +76,7 @@ Accueil, ordinateur
 - **Ouverture** : le titre à gauche, à droite la page du registre (la pièce marquante du site).
 - **Ce que Loyo remplace** : un tableau à deux colonnes, Avant et Avec Loyo, une ligne par habitude.
 - **Ta matinée** : 8 h 10, 8 h 12, 14 h 00. C'est une vraie suite, donc les heures servent de repères.
-- **Abidjan** : une seule photo (la lagune) et quatre faits en liste. La photo des taxis en médaillon est retirée.
+- **Ouagadougou** : quatre faits en liste, sans photo (les photos d'Abidjan ont été retirées avec le changement de ville).
 - **Le propriétaire** : le texte et le rapport, à plat, sans cadre de téléphone.
 - **Tarifs** : un tableau réglé à trois colonnes. Le plan recommandé est marqué par un filet bleu et le mot
   « Recommandé », pas par une carte sombre.

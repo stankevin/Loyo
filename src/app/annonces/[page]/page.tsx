@@ -15,7 +15,7 @@ import { lienWhatsApp } from "@/lib/whatsapp";
 // annonces_publiques (0005), qui ne renvoie que des annonces publiées d'un bien sans bail en cours.
 export const metadata: Metadata = {
   title: "Logements disponibles",
-  description: "Logements à louer à Abidjan, avec photos, loyer, caution et avance.",
+  description: "Logements à louer à Ouagadougou, avec photos, loyer, caution et avance.",
 };
 
 const boutonWhatsApp =

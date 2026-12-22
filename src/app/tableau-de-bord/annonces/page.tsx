@@ -86,7 +86,7 @@ async function Annonces() {
           </h2>
           <p className="mt-1 text-sm text-texte-doux">Affiché sur ta page publique : c&apos;est là que les intéressés t&apos;écrivent.</p>
           <Formulaire action={enregistrerTelephoneAgence} className="mt-3 space-y-3">
-            <Champ libelle="Numéro" aide="Exemple : 07 00 00 00 01 ou +225 07 00 00 00 01.">
+            <Champ libelle="Numéro" aide="Exemple : 70 00 00 01 ou +226 70 00 00 01.">
               <input
                 name="telephone"
                 type="tel"

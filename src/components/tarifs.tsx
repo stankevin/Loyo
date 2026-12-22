@@ -1,10 +1,7 @@
 import Link from "next/link";
 import { cls } from "@/components/ui";
 import { planSurDemande, plans } from "@/config/site";
-import { formaterNombre } from "@/lib/format";
-
-// Espace insécable normale entre les milliers (plus sûre que la fine U+202F dans les gros corps).
-const nombre = (n: number) => formaterNombre(n).replace(/\u202f/g, "\u00a0");
+import { formaterArgent } from "@/lib/abonnement";
 
 type Offre = {
   nom: string;
@@ -21,7 +18,7 @@ type Offre = {
 const OFFRES: Offre[] = [
   {
     nom: plans.gratuit.nom,
-    prix: "0\u00a0F",
+    prix: formaterArgent(plans.gratuit.prixMensuel, "USD"),
     unite: "gratuit, sans limite de durée",
     logements: `Jusqu'à ${plans.gratuit.limiteBiens}`,
     miseEnPlace: "Seul, en quelques minutes",
@@ -30,7 +27,7 @@ const OFFRES: Offre[] = [
   },
   {
     nom: plans.pro.nom,
-    prix: `${nombre(plans.pro.prixMensuel)}\u00a0F`,
+    prix: formaterArgent(plans.pro.prixMensuel, "USD"),
     unite: "par mois, sans engagement",
     logements: `Jusqu'à ${plans.pro.limiteBiens}`,
     miseEnPlace: "Seul, en quelques minutes",
@@ -41,7 +38,7 @@ const OFFRES: Offre[] = [
   {
     nom: "Grande agence",
     prix: planSurDemande.nom,
-    unite: `à partir de ${nombre(planSurDemande.prixIndicatif)}\u00a0F par mois`,
+    unite: "prix fixé avec toi, selon tes logements",
     logements: `Jusqu'à ${planSurDemande.limiteBiens}`,
     miseEnPlace: "Avec nous, logement par logement",
     pourQui: "Les portefeuilles plus larges, à reprendre depuis un cahier ou Excel.",

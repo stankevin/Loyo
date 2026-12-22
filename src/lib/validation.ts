@@ -38,15 +38,17 @@ export function texteObligatoire(
 
 /**
  * Téléphone au format international.
- * Accepte « 07 00 00 00 01 » (complété en +225), « +225 07… », « 00225 07… ».
+ * Accepte « 70 00 00 01 » (Burkina Faso, complété en +226), « 07 00 00 00 01 »
+ * (Côte d'Ivoire, complété en +225), « +226 70… », « 00226 70… ».
  */
 export function normaliserTelephone(saisie: string): string | null {
   let t = saisie.replace(/[\s.\-()]/g, "");
   if (!t) return null;
   if (t.startsWith("00")) t = `+${t.slice(2)}`;
   if (!t.startsWith("+")) {
-    // Numéro ivoirien à 10 chiffres.
-    if (/^0\d{9}$/.test(t)) t = `+225${t}`;
+    // Burkina Faso : 8 chiffres. Côte d'Ivoire : 10 chiffres, commence par 0.
+    if (/^[02567]\d{7}$/.test(t)) t = `+226${t}`;
+    else if (/^0\d{9}$/.test(t)) t = `+225${t}`;
     else return null;
   }
   return /^\+[1-9]\d{7,14}$/.test(t) ? t : null;
@@ -66,7 +68,7 @@ export function telephone(
   const t = normaliserTelephone(v);
   if (!t) {
     throw new ErreurSaisie(
-      `${libelle} : numéro invalide. Exemple : 07 00 00 00 01 ou +33 6 12 34 56 78.`,
+      `${libelle} : numéro invalide. Exemple : 70 00 00 01 ou +33 6 12 34 56 78.`,
     );
   }
   return t;

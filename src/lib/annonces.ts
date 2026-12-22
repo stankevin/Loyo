@@ -42,7 +42,7 @@ export function urlPhoto(chemin: string): string {
   return `${SUPABASE_URL}/storage/v1/object/public/annonces/${chemin}`;
 }
 
-/** « Appartement, Riviera » : jamais le nom interne du bien. */
+/** « Appartement, Zone du Bois » : jamais le nom interne du bien. */
 export function titreAnnonce(type: string | null, quartier: string | null): string {
   const libelle = LIBELLES_TYPE_BIEN[type as TypeBien] ?? "Logement";
   return quartier ? `${libelle}, ${quartier}` : libelle;
